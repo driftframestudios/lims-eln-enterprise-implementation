@@ -177,6 +177,7 @@ CURRENT_RECONCILIATION_TIME = "2026-11-30T18:54:12Z"
 ACCEPTED_PRIOR_HOSTED_COMMIT = "205401a530e984e031bb2c52a1654c6b5f82bc6d"
 HISTORICAL_PRIOR_HOSTED_COMMIT = "ef3320686842a2c7f1ab98c12479c3ed7c5709f5"
 PREDECESSOR_DATABASE_HOSTED_COMMIT = "e15f0a37520b651cf83e856c3b9d67ab9f42cd9b"
+RETAINED_FLYWAY_13_8_HOSTED_COMMIT = "2d12b111edb86f1f16f02338933a827b767a687f"
 CURRENT_DATABASE_HOSTED_COMMIT = "36998f7ea030c7d88ddff030e1efe877b84ba712"
 HOSTED_DATABASE_RECEIPT = "receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json"
 WORKBENCH_RECEIPT = "receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json"
@@ -406,6 +407,8 @@ def classify_hosted_postgresql_receipt_binding(
     if repository_version == "0.3.2":
         if observed_commit == CURRENT_DATABASE_HOSTED_COMMIT:
             return "current_database_artifacts"
+        if observed_commit == RETAINED_FLYWAY_13_8_HOSTED_COMMIT:
+            return "historical_prior"
         raise AssertionError(
             "current 0.3.2 hosted receipt requires its exact observed commit"
         )

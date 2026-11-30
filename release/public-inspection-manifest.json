@@ -419,7 +419,7 @@
       "responsibility": "Runtime, telemetry, infrastructure, and exclusion configuration that shapes deployment and protected-material handling."
     },
     {
-      "aggregate_sha256": "sha256:2430d02eafe4944f6199888f294193559786fc3dbeddbdee2be12f0c9d4d673c",
+      "aggregate_sha256": "sha256:434e50ef16849d86a8bf490a9c44aaa9eaf8876b569094c896e676cd22825d9d",
       "artifacts": [
         {
           "path": ".github/workflows/ci.yml",
@@ -478,8 +478,8 @@
         },
         {
           "path": "scripts/validate_repository.py",
-          "sha256": "sha256:fd34b3740c04a032481b9a39fa2b599cdcb0930250decb4fd46059c58dc39d90",
-          "size_bytes": 76129
+          "sha256": "sha256:f9b43e03c1df84c80a7cb37b8963227187be0e9762fbad7c0166295da4ac1f1f",
+          "size_bytes": 76313
         },
         {
           "path": "tests/__init__.py",
@@ -568,8 +568,8 @@
         },
         {
           "path": "tests/test_promotion_lifecycle.py",
-          "sha256": "sha256:c642206f57cef11d33f7c10ec13b3a1792c559777e4cfc04e5c39e8c1abc8eea",
-          "size_bytes": 10107
+          "sha256": "sha256:668a4219d0dc927db22489adf5578798e780a7788bc96b23572868056cc10431",
+          "size_bytes": 10327
         },
         {
           "path": "tests/test_public_inspection_manifest.py",
@@ -1019,7 +1019,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:a6ab1103457e3ccdec7dcc22606ed8a3357bdfb257cd092faa5265ffe94c14bd",
+    "aggregate_sha256": "sha256:b6b7b0d8855ee3689db1548922e4d641ecf08594d30c232dcba118b296039093",
     "kind": "content_addressed_artifact_inventory"
   }
 }

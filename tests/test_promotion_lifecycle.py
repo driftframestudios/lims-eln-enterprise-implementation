@@ -105,6 +105,12 @@ class PromotionLifecycleTests(unittest.TestCase):
             classify_hosted_postgresql_receipt_binding(hosted),
         )
 
+        archived = load("receipts/hosted-postgresql-proof.json")
+        self.assertEqual(
+            classify_hosted_postgresql_receipt_binding(archived["version_bindings"]),
+            "historical_prior",
+        )
+
         changed_commit = deepcopy(hosted)
         changed_commit["repository_commit"] = "1" * 40
         with self.assertRaisesRegex(AssertionError, "exact observed commit"):
