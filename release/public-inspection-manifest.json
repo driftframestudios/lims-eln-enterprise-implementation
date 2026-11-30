@@ -868,7 +868,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:f790bdd1096faf90879abc76b0690efd82f53035c772b72144846a9dc43803ee",
+      "aggregate_sha256": "sha256:b39873d4781866423310311c363268493a17dc3e6ff08c49167b309ee0002000",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -957,8 +957,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:a731b23780a5cbd8c14c7922e0acb91ef0ba182eaf2169ee72e9cbbd83339c71",
-          "size_bytes": 30063
+          "sha256": "sha256:8ecf8b68cec289346534e60c533dca3121bdd4eeb9b43c0673c9ae8c7fef460c",
+          "size_bytes": 26941
         },
         {
           "path": "SECURITY.md",
@@ -989,6 +989,11 @@
           "path": "docs/data-primitive-corrective-ledger.md",
           "sha256": "sha256:c71f01ebe91def959f8436f9af1face234cbae934c0567a13d5e2ec3e3b51ef7",
           "size_bytes": 34151
+        },
+        {
+          "path": "docs/database-evolution.md",
+          "sha256": "sha256:38ef4164e4da1cd7c6ee7b63e86cff7051a18f491e914bffa802345ba47a4d0a",
+          "size_bytes": 3678
         },
         {
           "path": "docs/database-lifecycle-receiver.md",
@@ -1224,7 +1229,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:885cafadba7432fc687e9f3dcd93b06b4a9e2808d8263c09e021d190be573fda",
+    "aggregate_sha256": "sha256:2f187bca994f91b882da48f27483f5dae0f489620f184a2b42fd3e6824200cdd",
     "kind": "content_addressed_artifact_inventory"
   }
 }

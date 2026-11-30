@@ -28,27 +28,6 @@ Insurance and administrative contracts are available through the accepted
 Program package. [Explore the example and service boundaries](docs/README.md#explore-administrative-and-insurance-context)
 before choosing the adapter or classification implementation work.
 
-## Current state and branch roles
-
-The [`repository role manifest`](release/repository-role.json) declares
-`enterprise_implementation`, repository release `0.3.2`, external release
-`implementation-v0.3.2`, and current state `post_release_development`. The
-signed `v0.3.2` subject remains the accepted release baseline while current
-`develop` source carries later, separately observed work.
-
-| Branch | Role | Evidence route |
-| --- | --- | --- |
-| `main` | Preserves the observed v0.3.2 release baseline | [`0.3.2 promotion observation`](receipts/promotion-observation-v0.3.2.json) |
-| `develop` | Integrates the post-release workbench, the exact hosted PostgreSQL observation for the Flyway 13.8.1 source coordinate, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
-
-The [`Coordination Horizon`](COORDINATION-HORIZON.json) identifies additional
-configured-environment qualification and accountable-role acceptance as the
-next available route. Work enters that route
-when an accountable receiver selects an approved environment and intended-use
-scope, then binds its time, performer, reviewer, artifacts, limitations, and
-acceptance path. The accepted Comparison return keeps its three measurement
-differences with accountable scientific mapping.
-
 ## Choose your route
 
 | Reader job | Start here | What the route provides |
@@ -106,6 +85,27 @@ application image. The [local observation export](docs/runbooks/local-observatio
 preserves typed comparison inputs in protected storage. The native and container
 journey has completed acceptance under [Enterprise #43](https://github.com/driftframestudios/lims-eln-enterprise-implementation/issues/43).
 The linked entry runbooks carry the current startup and recovery steps.
+
+## Current state and branch roles
+
+The [`repository role manifest`](release/repository-role.json) declares
+`enterprise_implementation`, repository release `0.3.2`, external release
+`implementation-v0.3.2`, and current state `post_release_development`. The
+signed `v0.3.2` subject remains the accepted release baseline while current
+`develop` source carries later, separately observed work.
+
+| Branch | Role | Evidence route |
+| --- | --- | --- |
+| `main` | Preserves the observed v0.3.2 release baseline | [`0.3.2 promotion observation`](receipts/promotion-observation-v0.3.2.json) |
+| `develop` | Integrates the post-release workbench, the exact hosted PostgreSQL observation for the Flyway 13.8.1 source coordinate, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
+
+The [`Coordination Horizon`](COORDINATION-HORIZON.json) identifies additional
+configured-environment qualification and accountable-role acceptance as the
+next available route. Work enters that route
+when an accountable receiver selects an approved environment and intended-use
+scope, then binds its time, performer, reviewer, artifacts, limitations, and
+acceptance path. The accepted Comparison return keeps its three measurement
+differences with accountable scientific mapping.
 
 ## Capability map by reader job
 
@@ -409,54 +409,7 @@ The released source coordinates and digests live in
 
 ## Database evolution
 
-V001 is the historical baseline. V002 adds the
-trusted tenant authority, finite temporal checks, exact measurement primitives,
-custody history and CAS, and immutable outbox semantics. V003 adds
-schema-qualified privileged execution and function-governed outbox lease CAS.
-V004 preserves V003, replaces calendar-relative caller input
-with 1 through 900 integer seconds, restricts initial-state authority, completes
-the transition matrix, and adds immutable attempt, outcome, acknowledgement, and
-recovery-release evidence. It also binds stored measurement scale, complete
-inbox lineage, and complete custody-event coordinates. Its provenance gate
-accepts initial ready rows with zero attempts and routes historical attempt or
-terminal state to explicit disposition before upgrade. V004 locks the affected
-relations before preflight and gives lock acquisition a 30-second budget;
-contention produces a transactional rollback for a scheduled retry. Flyway
-V005 retains those canonical records, binds every inbox fact to its specimen,
-records append-only quarantine resolutions with exact replacement lineage, and
-offers security-invoker workbench projections. A bounded recording routine
-accepts only quarantined sources and accepted or replayed replacements from the
-same tenant and specimen.
-Flyway
-Community 13.8.1 owns migration discovery, ordering, locking, transactions,
-history, validation, information, target selection, and replay. Cluster roles
-remain a separate privileged deployment concern. Flyway authenticates as the
-least-privilege `laboratory_migrator` login. Its released `afterConnect.sql`
-callback verifies the authenticated session identity, effective owner identity,
-and database-scoped startup setting. Privileged provisioning configures each
-new target-database session to start as the no-login `laboratory_owner` role.
-The owner holds target database and schema creation authority; `RESET ROLE`
-selects the configured owner default, while `SET ROLE NONE` returns the session
-to the narrowly privileged migrator identity. The credential can deliberately
-select `laboratory_owner` through its released `SET TRUE` membership; secret
-delivery therefore remains scoped to the migration job.
-Migration 004 transfers outbox tables and trusted routines to the no-login
-`laboratory_outbox_authority`. PostgreSQL ownership transfer is enabled by one
-explicit `ADMIN FALSE, INHERIT FALSE, SET TRUE` membership from that role to
-`laboratory_owner`; the owner can select the role for transfer while routine
-sessions receive zero inherited outbox authority. V004 supplies and withdraws
-the new owner's schema-creation capability inside the migration transaction.
-Release inventory and hosted catalog proofs bind the edge, the resulting object
-owners, and the absence of that creation capability at head.
-Forced row-level security remains active during migration. A dedicated policy
-permits cross-tenant evolution only when a security-invoker verifier observes
-the complete catalog-backed migrator/owner coordinate. The ordinary tenant
-predicate becomes SQL `NULL` for that coordinate alone; runtime and trusted
-routine paths continue through signed tenant assertions.
-
-See the [migration and upgrade posture](docs/database-migrations.md) and the
-[data primitive corrective ledger](docs/data-primitive-corrective-ledger.md)
-for adoption, probability framing, remaining gaps, and evidence gates.
+Flyway manages the versioned PostgreSQL migrations. The [migration and upgrade guide](docs/database-migrations.md) describes the current release, roles, and verification. The [evolution history](docs/database-evolution.md) explains earlier migration decisions and their evidence.
 
 ## Governance orientation
 
