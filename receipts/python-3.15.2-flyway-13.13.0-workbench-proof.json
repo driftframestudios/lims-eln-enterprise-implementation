@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "intended_use_id": "INTENDED-USE-SYNTHETIC-REFERENCE",
+  "release_claim_id": "RELEASE-CLAIM-IMPLEMENTATION-0.3.2",
+  "evidence_mode": "observed",
+  "assurance_stage": "verified",
+  "receipt_id": "RECEIPT-PYTHON-3152-FLYWAY-13-13-0-WORKBENCH-001",
+  "claim_id": "CLAIM-CONTAINER-WORKBENCH-RUNTIME",
+  "environment": "local-compose-synthetic-postgresql",
+  "version_bindings": {
+    "repository": "0.3.2",
+    "repository_commit": "a001d824629423d6d27f79aa6d3498a017035698",
+    "program_commit": "83a97deb76b9a5636cc7da484d350d5556c51661",
+    "python": "3.15.2",
+    "application_base": "python:3.15.2-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c",
+    "application_image_id": "sha256:c72e2e70bcea68fa074c674c1d53d3443bd7449ce8923208a4ed26552495bbc0",
+    "platform": "linux/arm64",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "psycopg": "3.3.6",
+    "psycopg_implementation": "binary",
+    "postgresql_image": "postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193",
+    "flyway_image": "flyway/flyway:13.13.0-alpine@sha256:ebea270d71794bf0fd2bd4d0282dd12be324d0efc0a55a81c0f654180591c124",
+    "migration_head": "007",
+    "build_inputs_sha256": "14a3b32de5db5cf9392cfc8e4576e8e36431cbc31b8801425af635add2dad7da",
+    "flyway_edition": "Flyway OSS Edition 13.13.0",
+    "migrator_image_id": "sha256:542d046d4af5d0fb0a76f36738d80884d8ec48b4e393e1080951c05555dbd8fa",
+    "postgresql": "17.10",
+    "predecessor_receipt": "RECEIPT-PYTHON-315-FLYWAY-13-11-1-WORKBENCH-001"
+  },
+  "scenario_ids": [
+    "SCN-WORKBENCH-POSTGRESQL-READINESS",
+    "SCN-WORKBENCH-WORKBENCH-PAGE",
+    "SCN-WORKBENCH-GOLDEN-SPECIMEN-RELEASED",
+    "SCN-WORKBENCH-IDENTICAL-REPLAY",
+    "SCN-WORKBENCH-ONE-SPECIMEN-ONE-INSTRUMENT-RECEIPT",
+    "SCN-DB-MIGRATION-CHECKSUM-REPLAY"
+  ],
+  "artifact_digests": [
+    "sha256:4669d27e89525a83f84b860a3ff35d35b4308078098332799b7d131baf98a571",
+    "sha256:5c8954da088709020de30f5046ed04aa1398ead8c78ae4ee001e46090f872059",
+    "sha256:8a2739f77a6fa02fc1d38c23fb92510f53a6d1eb6b40b17562a1e60798a73020",
+    "sha256:20a5369b7f5e6fbb1db47147492d1375098907fc35d7b4bd69754ece7d5e2f2a",
+    "sha256:bc7bb2fb4a621f47c1f046f50b83b39f5a8bfcc3116d07369bef9280e2c40cdb",
+    "sha256:fa887d64f7ca3ab7b9a6528745b8c0426da0b7d43c9743d30cc4de0bd01d7db4",
+    "sha256:1ffa15a75f4cc47c1181a91d1cca5a97d4228623733555d493ff5c9cd8b4abc3",
+    "sha256:29b82e65a75ef46c63fbf60b695acb85ecc6b9166e0b1d0eb494b0c2f3932b1a",
+    "sha256:14a3b32de5db5cf9392cfc8e4576e8e36431cbc31b8801425af635add2dad7da",
+    "sha256:c72e2e70bcea68fa074c674c1d53d3443bd7449ce8923208a4ed26552495bbc0",
+    "sha256:542d046d4af5d0fb0a76f36738d80884d8ec48b4e393e1080951c05555dbd8fa",
+    "sha256:4a3564616ec1996315529c9d664684868c5c8ad357b72a0f42b73746bc4a7149",
+    "sha256:18b379772ea51f59ecd5eafc63e43484fddd004b91b95e9a507f03118bb9280c"
+  ],
+  "observed_at": "2026-11-30T18:54:55.126971+00:00",
+  "performer_id": "LOCAL-COMPOSE-WORKBENCH-PROOF",
+  "reviewer_id": "CODEX-INDEPENDENT-INTEGRATION-REVIEW",
+  "limitations": [
+    "The Linux ARM64 Compose run used a fresh synthetic PostgreSQL 17.10 database. The migrator applied V001 through V007, validated their checksums and replayed the chain. The history contained seven successful versioned entries.",
+    "The Python 3.15.2 application served its PostgreSQL-backed workbench, released a Golden Specimen, and returned the same result on exact replay. The tenant summary retained one specimen and one instrument receipt.",
+    "The separate hosted Flyway receipt covers the upgrade from a seeded V003 database. Other platforms and production environments require their own observations."
+  ]
+}

@@ -4,7 +4,7 @@
 gives a reviewer one deterministic inventory for the repository-owned
 post-release source state. The separate `release_subject` retains the
 immutable v0.3.2 tag object and accepted source coordinate. The current
-inventory includes the exact Flyway 13.8.1 source and its separately observed
+inventory includes the exact Flyway 13.13.0 source and its separately observed
 hosted database receipt without recasting that post-release work as part of the
 signed release. It binds every current
 FastAPI and domain source, Flyway V001 through
@@ -74,11 +74,13 @@ worker crash/reclaim, stale-fence rejection, and the durable FastAPI workbench's
 restart, exact replay, changed-content collision, tenant isolation, rollback,
 instrument recovery, and canonical-digest checks.
 
-The [resource cleanup hosted receipt](receipts/hosted-postgresql-resource-cleanup-proof.json)
+The [hosted database receipt](receipts/hosted-postgresql-flyway-13.13.0-proof.json) records clean V007 migration and a V003 upgrade using Flyway 13.13.0. Its [plan observations](receipts/postgresql-flyway-13.13.0-plan-observations.json) carry both jobs’ measurements. The [preceding setup-python receipt](receipts/hosted-postgresql-setup-python-7.1.0-proof.json) preserves the 13.11.1 workflow observation.
+
+The earlier [resource cleanup hosted receipt](receipts/hosted-postgresql-resource-cleanup-proof.json)
 records successful PostgreSQL 17.10 and Flyway 13.8.1 clean/upgrade database jobs
 at source `ae213e7c01262431030a2a8d81129bed090f1376`, after the transaction and
 export resource ownership repair. The
-[current plan observations](receipts/postgresql-resource-cleanup-plan-observations.json)
+[resource cleanup plan observations](receipts/postgresql-resource-cleanup-plan-observations.json)
 retain the actual planner and buffer results. The source workflow's Python jobs
 rejected the earlier current-source receipt binding; this successor records the
 successful database jobs, and its admission receives separate complete Python

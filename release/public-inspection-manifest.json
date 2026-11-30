@@ -1,7 +1,7 @@
 {
   "artifact_groups": [
     {
-      "aggregate_sha256": "sha256:9b97aea06272f81f08edab0573c30036d3b229cb32d4f35c598153a81ef56ec3",
+      "aggregate_sha256": "sha256:764d5b3fdb68b3ac61aa97df3d40c5913413b39e9ab6b2859d8fab7738e0a15a",
       "artifacts": [
         {
           "path": ".python-version",
@@ -210,15 +210,15 @@
         },
         {
           "path": "uv.lock",
-          "sha256": "sha256:b3ef9f9ee582b12e8dad95ed477f0c5b190488e64c19b7aec0e40c6e4fe4fc98",
-          "size_bytes": 133091
+          "sha256": "sha256:4669d27e89525a83f84b860a3ff35d35b4308078098332799b7d131baf98a571",
+          "size_bytes": 144340
         }
       ],
       "name": "runtime_source",
       "responsibility": "FastAPI, domain, adapter, and package source that defines executable behavior."
     },
     {
-      "aggregate_sha256": "sha256:f7228c08bcf94822c15dd0fddb35d5a5de42985c4f31d3a9ebc0927898a059ef",
+      "aggregate_sha256": "sha256:606a810ef367b177a66484a2416a308a6d8ba3e9e611dd195334fbebcce29c14",
       "artifacts": [
         {
           "path": "database/flyway-artifact-inventory.json",
@@ -227,8 +227,8 @@
         },
         {
           "path": "database/flyway-release.json",
-          "sha256": "sha256:264ac36e29ca4329d8dec9452bd2088c4acc8eed15947634da1d246af3efa5fd",
-          "size_bytes": 1287
+          "sha256": "sha256:fa887d64f7ca3ab7b9a6528745b8c0426da0b7d43c9743d30cc4de0bd01d7db4",
+          "size_bytes": 1289
         },
         {
           "path": "database/provision_cluster_roles.sql",
@@ -242,8 +242,8 @@
         },
         {
           "path": "infra/application.Dockerfile",
-          "sha256": "sha256:b2edc7b53800a2d904196fcd4740e5312601da75e674e2dd4165c654af55392b",
-          "size_bytes": 708
+          "sha256": "sha256:5c8954da088709020de30f5046ed04aa1398ead8c78ae4ee001e46090f872059",
+          "size_bytes": 707
         },
         {
           "path": "infra/check-application-identity.sh",
@@ -257,8 +257,8 @@
         },
         {
           "path": "infra/migrator.Dockerfile",
-          "sha256": "sha256:d01e505160c777448ab86b9457fd3a7e4b8e58afe228b875d5f98c3c3a139a11",
-          "size_bytes": 385
+          "sha256": "sha256:bc7bb2fb4a621f47c1f046f50b83b39f5a8bfcc3116d07369bef9280e2c40cdb",
+          "size_bytes": 386
         },
         {
           "path": "infra/postgres-init/010_application_password.sh",
@@ -494,12 +494,12 @@
       "responsibility": "Runtime, telemetry, infrastructure, and exclusion configuration that shapes deployment and protected-material handling."
     },
     {
-      "aggregate_sha256": "sha256:dc71066897943c06fcc6b5c961828ae337dc362e3697f690f361c7811e7a8fd2",
+      "aggregate_sha256": "sha256:93ee6a20467bfcdd8ce1ee775b6473a14643f669ea87c94f248885187952ca7c",
       "artifacts": [
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "sha256:4cfa2c2c9e74679a148907d05ae7376c26ce5f07c577e2c33a01c436f0509cbc",
-          "size_bytes": 34808
+          "sha256": "sha256:7e607586335e0f71a644a04b30bb088978ad55bb487980c41fe3f17c3f9ca28f",
+          "size_bytes": 34810
         },
         {
           "path": ".github/workflows/pull-request.yml",
@@ -573,8 +573,8 @@
         },
         {
           "path": "scripts/validate_repository.py",
-          "sha256": "sha256:0395eba46a6379afad91873939736e4f0b47b78dbaa9421514663109f7a962f1",
-          "size_bytes": 87910
+          "sha256": "sha256:52ae90fa78157d99656c8fcfdb1f983dfd3ffdc74c898f0d261c5c1b8010d6ed",
+          "size_bytes": 90781
         },
         {
           "path": "tests/__init__.py",
@@ -643,13 +643,13 @@
         },
         {
           "path": "tests/test_database_migrations.py",
-          "sha256": "sha256:4971bca10e1e6917d125cf1f760f01bcdb4da5df2c196a6b6c356cb3ad25cc70",
-          "size_bytes": 14943
+          "sha256": "sha256:db8d85d615729d07b6817cc541fa3fa01b1126aacd2d0cdcf589b07325c1f2fe",
+          "size_bytes": 15037
         },
         {
           "path": "tests/test_database_observation_receipts.py",
-          "sha256": "sha256:c44b2032342f5f87be050df956d11620962f8a3bfe32238ab312bcb2d50f5070",
-          "size_bytes": 9441
+          "sha256": "sha256:b1cbabc009fe80f7a4a860d9bd1abd85096eb1c8138a3d92d2dcfa7ceac3517a",
+          "size_bytes": 11486
         },
         {
           "path": "tests/test_database_resource_cleanup.py",
@@ -683,7 +683,7 @@
         },
         {
           "path": "tests/test_local_container_security.py",
-          "sha256": "sha256:9c3de7e95927201506c38177f47f2782999e0d00fb5e4c3538509fd0c92d947c",
+          "sha256": "sha256:7c86c9ef66ad9f648116f715a2ebe33e86317a72393a572369779d0192b0cc5d",
           "size_bytes": 24116
         },
         {
@@ -801,8 +801,18 @@
       "responsibility": "Repository validation and tests for tenant isolation, scientific correctness, replay, recovery, and delivery evidence."
     },
     {
-      "aggregate_sha256": "sha256:bc444c0519a7dc58d418215d2821bb2636e44d425da75037a9e177382da33293",
+      "aggregate_sha256": "sha256:68e95edcc352a2f32f619f429c06ab8f328dddfd5ead340814daa01b54c99ec5",
       "artifacts": [
+        {
+          "path": "receipts/hosted-postgresql-flyway-13.11.1-proof.json",
+          "sha256": "sha256:1ea961b64c00459771baa56cc81955ff544073ec909ac1d79903d290aa1c3bfc",
+          "size_bytes": 4741
+        },
+        {
+          "path": "receipts/hosted-postgresql-flyway-13.13.0-proof.json",
+          "sha256": "sha256:8b4204bff6f1560388893d60f9d33f77f1af62a9bac6a52c3caf5f7ed7c8c1f6",
+          "size_bytes": 4778
+        },
         {
           "path": "receipts/hosted-postgresql-proof.json",
           "sha256": "sha256:6833e9072dcbbe6078970391f7df5829a0e70ce6b976e3431970f81bc7af3c52",
@@ -812,6 +822,11 @@
           "path": "receipts/hosted-postgresql-resource-cleanup-proof.json",
           "sha256": "sha256:ab4b015d8fad31655523bef5f3e93c6310af8cbe9b2a03943342ca96a02e098b",
           "size_bytes": 5889
+        },
+        {
+          "path": "receipts/hosted-postgresql-setup-python-7.1.0-proof.json",
+          "sha256": "sha256:a7bcadf29b0baf6f61a63a1035326dd665f9584817e7229acc2364a0a35d1d31",
+          "size_bytes": 4819
         },
         {
           "path": "receipts/hosted-postgresql-v007-proof.json",
@@ -829,6 +844,11 @@
           "size_bytes": 3361
         },
         {
+          "path": "receipts/owned-postgresql17-python-image-lock-proof.json",
+          "sha256": "sha256:a70e1755edd948daeba6edbc808be2a10432766156ef9f2f5d9c4a535bfd2604",
+          "size_bytes": 3363
+        },
+        {
           "path": "receipts/owned-postgresql17-recovery-proof.json",
           "sha256": "sha256:84b26e3bc522d3cf77b772b84b1c589c0bc0cc23a3df7c85e00672e1dd5dea78",
           "size_bytes": 3923
@@ -844,9 +864,24 @@
           "size_bytes": 4364
         },
         {
+          "path": "receipts/postgresql-flyway-13.11.1-plan-observations.json",
+          "sha256": "sha256:1048bc2388bdf7a2ec5902cdef2e344f7be03bf97e9eae586cce8950e6f430cc",
+          "size_bytes": 2754
+        },
+        {
+          "path": "receipts/postgresql-flyway-13.13.0-plan-observations.json",
+          "sha256": "sha256:faa478afc71fe205cdc941c29c5a5bc30be2c3785a82163a2ad9b5828518f0c3",
+          "size_bytes": 2756
+        },
+        {
           "path": "receipts/postgresql-resource-cleanup-plan-observations.json",
           "sha256": "sha256:3ac44f5cd0ee7431a7462f54e4c874b31a37cec21e829027d94c3538deb7b15d",
           "size_bytes": 2763
+        },
+        {
+          "path": "receipts/postgresql-setup-python-7.1.0-plan-observations.json",
+          "sha256": "sha256:15edd2d726c74da620757a1758151f1f8f27f9832d8997de1b15ebbc6a69682c",
+          "size_bytes": 2760
         },
         {
           "path": "receipts/postgresql-v007-plan-observations.json",
@@ -862,13 +897,28 @@
           "path": "receipts/promotion-receipt.json",
           "sha256": "sha256:edabf3209d8f227b73e2cd7b4948638133c78e16c0dabf09ce59f7c6d46f9c8f",
           "size_bytes": 3488
+        },
+        {
+          "path": "receipts/python-3.15-flyway-13.11.1-workbench-proof.json",
+          "sha256": "sha256:d4ba45a67493c45fe33064a8b3476abf2eae761aa57a6d64c7b450713ce8417e",
+          "size_bytes": 3740
+        },
+        {
+          "path": "receipts/python-3.15-workbench-image-proof.json",
+          "sha256": "sha256:b5de69d0ffd6cbf373cb8a6b66fbcf93fb8767f04e09ccfc58b8cd712fe188ef",
+          "size_bytes": 2918
+        },
+        {
+          "path": "receipts/python-3.15.2-flyway-13.13.0-workbench-proof.json",
+          "sha256": "sha256:1973c2f20dc5fabb475716275c20210d12a4227d9308e1747193d1faf4102a7f",
+          "size_bytes": 3750
         }
       ],
       "name": "evidence_records",
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:653a935dbd43b1821f22efb5ac60c5da7c3e53dbbbbbedd5d35c9a1b8ebf8551",
+      "aggregate_sha256": "sha256:f8b9c3cf0f0fda0930ae9fb6deb0c20ee0d02e62d7b7ad5d4138458008e05f67",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -942,8 +992,8 @@
         },
         {
           "path": "COORDINATION-HORIZON.json",
-          "sha256": "sha256:7a96209e9564de7bfc7a25fc790cc1491d379e45b312ff441eb215987ad013eb",
-          "size_bytes": 7793
+          "sha256": "sha256:aa5dafa90005febf14312d0067f3d583686d8aac99d02d5c26a884ca21e3bf16",
+          "size_bytes": 7795
         },
         {
           "path": "LICENSE",
@@ -957,8 +1007,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:d1cc087ad233e7c8c16d38f22509551523f3cccb0a7295c446eb8aa02161e6d1",
-          "size_bytes": 21390
+          "sha256": "sha256:daa8c771a024a73ab3e405c9f075da98500b67f68edc6d02c0e488db6343b144",
+          "size_bytes": 21381
         },
         {
           "path": "SECURITY.md",
@@ -977,23 +1027,23 @@
         },
         {
           "path": "docs/architecture.md",
-          "sha256": "sha256:839e7ca907d664520a61818ed00a1a00968403a6b7531161831d3874d7e26e2a",
-          "size_bytes": 14629
+          "sha256": "sha256:b3b32b115768bb72b0baa253a96df2ef1e82be26909d5b44b5632fa75c763ea6",
+          "size_bytes": 14632
         },
         {
           "path": "docs/branching-and-release.md",
-          "sha256": "sha256:40de21d504a1b2a256a6cf5636e3c076ca33b0edd0d26410fa219135a8e31928",
-          "size_bytes": 8981
+          "sha256": "sha256:77cb4fc60803f2219ae2f06c9a41e0e1f4d38a6d3b3797d6e689fdd90451681f",
+          "size_bytes": 8982
         },
         {
           "path": "docs/data-primitive-corrective-ledger.md",
-          "sha256": "sha256:c71f01ebe91def959f8436f9af1face234cbae934c0567a13d5e2ec3e3b51ef7",
-          "size_bytes": 34151
+          "sha256": "sha256:dcb228827b901627157d2708bac50fa9c5bbefa1c36adcba030f09883f033f9a",
+          "size_bytes": 34155
         },
         {
           "path": "docs/database-evolution.md",
-          "sha256": "sha256:38ef4164e4da1cd7c6ee7b63e86cff7051a18f491e914bffa802345ba47a4d0a",
-          "size_bytes": 3678
+          "sha256": "sha256:cb35ac8abfe58b66abfdf03deb8075113ac252908c5daef1e684a72a8afa7d0e",
+          "size_bytes": 3705
         },
         {
           "path": "docs/database-lifecycle-receiver.md",
@@ -1002,8 +1052,8 @@
         },
         {
           "path": "docs/database-migrations.md",
-          "sha256": "sha256:0f64fd12d8d899e9d3551db1c074ff5dd84f6f3083eabde13340fdcdca7eccbb",
-          "size_bytes": 16674
+          "sha256": "sha256:33bd817157ab9477091727ce030a467d7774c72f0bd05dc863ca3df63dc91689",
+          "size_bytes": 16805
         },
         {
           "path": "docs/database-model.md",
@@ -1037,8 +1087,8 @@
         },
         {
           "path": "docs/runbooks/local-container-entry.v0.1.md",
-          "sha256": "sha256:972262ed0a532d3f546e1ec51d0daadf3263d7b6890a49ffedea13cb036718b6",
-          "size_bytes": 13892
+          "sha256": "sha256:8a0b277500bec18ff82dd17b28ac91cd7374dd7cee37510c59fd0861dbc59910",
+          "size_bytes": 14301
         },
         {
           "path": "docs/runbooks/local-observation-export.v0.1.md",
@@ -1077,18 +1127,18 @@
         },
         {
           "path": "first-receipt.json",
-          "sha256": "sha256:82c9c3e55b462b55d7da507f6aeff2dbd09efb7a6cb2618b260a8eadfe53e1aa",
-          "size_bytes": 6522
+          "sha256": "sha256:63ecbf9e9644d4d0432702687c71076f755ef9846ef2ca704927b8750ea19f7e",
+          "size_bytes": 6526
         },
         {
           "path": "infra/README.md",
-          "sha256": "sha256:0fde28d80110e91bb7ff73b9a2535293a53d899689bf255d5eb41189aa5e25e4",
-          "size_bytes": 7592
+          "sha256": "sha256:1ac0e6bc191438591d87b3b154d571a0b3ed30be12635bf04ebfb5e24706a3e0",
+          "size_bytes": 7596
         },
         {
           "path": "machine-node.json",
-          "sha256": "sha256:2af015e95df99a187587990c33914849eae6c807930eab54130376c344b541dd",
-          "size_bytes": 5671
+          "sha256": "sha256:5bc0f4e65cf57808800cbccc9c9e3b973a5bad20e7b3298c1e8b9952d0899236",
+          "size_bytes": 5668
         },
         {
           "path": "provenance.json",
@@ -1229,7 +1279,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:0adac64dc0f51539239ec99e94d8e38b5dac886983e7649d047256ab9fb3de96",
+    "aggregate_sha256": "sha256:040e565cfcfcb2206c7bce9daf44b2f791700e6f4073511311b9bf285b9eb38d",
     "kind": "content_addressed_artifact_inventory"
   }
 }

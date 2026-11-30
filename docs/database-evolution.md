@@ -20,8 +20,7 @@ records append-only quarantine resolutions with exact replacement lineage, and
 offers security-invoker workbench projections. A bounded recording routine
 accepts only quarantined sources and accepted or replayed replacements from the
 same tenant and specimen.
-Flyway
-Community 13.8.1 owns migration discovery, ordering, locking, transactions,
+At this historical stage, Flyway Community 13.8.1 owned migration discovery, ordering, locking, transactions,
 history, validation, information, target selection, and replay. Cluster roles
 remain a separate privileged deployment concern. Flyway authenticates as the
 least-privilege `laboratory_migrator` login. Its released `afterConnect.sql`
