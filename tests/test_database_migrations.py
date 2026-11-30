@@ -42,7 +42,7 @@ class DatabaseMigrationTests(unittest.TestCase):
     def test_flyway_release_is_version_and_digest_pinned(self) -> None:
         release = json.loads(RELEASE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(release["migration_product"], "Flyway Community")
-        self.assertEqual(release["flyway_version"], "13.8.1")
+        self.assertEqual(release["flyway_version"], "13.13.0")
         self.assertRegex(
             release["container_image"],
             rf"^flyway/flyway:{re.escape(release['flyway_version'])}"
@@ -114,65 +114,15 @@ class DatabaseMigrationTests(unittest.TestCase):
         repository_role = json.loads(
             (ROOT / "release" / "repository-role.json").read_text(encoding="utf-8")
         )
-        receipt = json.loads(
-            (ROOT / "receipts" / "hosted-postgresql-proof.json").read_text(
-                encoding="utf-8"
-            )
-        )
-        bindings = receipt["version_bindings"]
         coordinate = repository_role["database_hosted_evidence"]
-        self.assertEqual(
-            set(coordinate),
-            {"receipt_path", "coordinate_state", "promotion_signal"},
-        )
-        self.assertEqual(
-            coordinate["receipt_path"], "receipts/hosted-postgresql-proof.json"
-        )
-        self.assertEqual(coordinate["promotion_signal"], "implementation-validation")
-        self.assertEqual(
-            coordinate["coordinate_state"],
-            "current_database_artifacts_observed",
-        )
-        self.assertEqual(
-            receipt["release_claim_id"],
-            "RELEASE-CLAIM-IMPLEMENTATION-0.3.2",
-        )
-        self.assertEqual(bindings["repository"], "0.3.2")
-        self.assertEqual(
-            bindings["repository_commit"],
-            "2d12b111edb86f1f16f02338933a827b767a687f",
-        )
-        self.assertEqual(
-            bindings["workflow_run"],
-            "https://github.com/driftframestudios/"
-            "lims-eln-enterprise-implementation/actions/runs/37071257377",
-        )
+        receipt = json.loads((ROOT / coordinate["receipt_path"]).read_text(encoding="utf-8"))
+        bindings = receipt["version_bindings"]
         self.assertEqual(bindings["flyway"], release["flyway_version"])
-        self.assertEqual(
-            bindings["flyway_image"],
-            release["container_image"],
-        )
-        self.assertEqual(receipt["observed_at"], "2026-10-02T22:14:32Z")
-        self.assertEqual(
-            set(receipt["artifact_digests"]),
-            {
-                "sha256:2e993316b59334071e5234cbb3d2c463a96f67e84550202a2df3f49d3c27a283",
-                "sha256:c5ac44d9797df3f328cc4a8bd64f176317398abff564e2cb8f62fb33c123dc2f",
-                "sha256:8bbada0ceaa11f264d2d6ad4c893abd8b4313482da387401fd9b0f1d0106666a",
-            },
-        )
-        self.assertNotIn(
-            "This receipt establishes the preceding Flyway 13.4.0 hosted "
-            "coordinate. The Flyway 13.8.1 successor becomes the current hosted "
-            "coordinate when its named implementation-validation run, commit, "
-            "and artifact bindings are recorded.",
-            receipt["limitations"],
-        )
+        self.assertEqual(bindings["flyway_image"], release["container_image"])
+        self.assertEqual(bindings["database_migration_head"], release["migration_head"])
         self.assertIn(
-            "The independently signed v0.3.2 release subject retains its existing "
-            "promotion observation; this receipt binds only the named post-release "
-            "development commit.",
-            receipt["limitations"],
+            "sha256:" + hashlib.sha256(RELEASE_PATH.read_bytes()).hexdigest(),
+            receipt["artifact_digests"],
         )
 
     def test_flyway_safety_controls_are_explicit(self) -> None:

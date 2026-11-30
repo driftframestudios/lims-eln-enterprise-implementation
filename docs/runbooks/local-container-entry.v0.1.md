@@ -1,5 +1,7 @@
 # Local container entry v0.1
 
+The [V005 Compose receipt](../../receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json) records the observed Python 3.15.2 workbench, Flyway 13.13.0 migration and Golden Specimen replay. The [hosted PostgreSQL receipt](../../receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json) covers the clean installation and the populated V003 upgrade.
+
 ## Outcome and ownership
 
 Run the existing PostgreSQL workbench factory in a confined application
