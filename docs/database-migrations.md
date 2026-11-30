@@ -1,8 +1,8 @@
-# PostgreSQL evolution with Flyway Community
+# PostgreSQL evolution with Flyway
 
 ## Ownership boundary
 
-Flyway Community 13.11.1 owns migration discovery, ordering, locking, transaction
+Flyway OSS Edition 13.11.1 owns migration discovery, ordering, locking, transaction
 boundaries, applied history, checksum validation, status, and replay behavior.
 `database/flyway-release.json` pins the exact open-source Alpine image by version
 and multi-architecture digest. `database/flyway-artifact-inventory.json` binds
@@ -11,6 +11,8 @@ V001-through-V007 migration by individual SHA-256 plus an ordered aggregate
 SHA-256. The release manifest binds both the
 inventory file and aggregate, creating one independently reviewable release
 coordinate while Flyway continues to own applied history and mechanics.
+The release descriptor uses the existing product identifier `Flyway Community`. Both hosted jobs reported `Flyway OSS Edition 13.11.1`.
+
 The exact 13.11.1 hosted receipt binds the selected source coordinate to its
 configured PostgreSQL proof. That proof builds the repository migrator image
 and exercises its shell, secret-reading entrypoint, Flyway CLI, JRE, JDBC

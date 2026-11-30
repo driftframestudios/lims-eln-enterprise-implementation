@@ -38,7 +38,7 @@ environment: PostgreSQL, S3-compatible object storage, and an OpenTelemetry
 collector with protected-attribute removal.
 
 The PostgreSQL path first provisions and verifies cluster roles through a
-separate privileged step. A one-shot, digest-pinned Flyway Community 13.11.1
+separate privileged step. A one-shot, digest-pinned Flyway OSS Edition 13.11.1
 container then applies versioned migrations, validates their checksums through
 Flyway history, and exits. A following secret-bound step configures synthetic
 local role passwords and the tenant-verification key. The application proof

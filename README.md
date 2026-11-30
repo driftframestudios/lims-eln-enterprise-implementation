@@ -136,7 +136,7 @@ ledger detail.
 
 ### Inspect delivery, migration, and recovery
 
-- Flyway Community migration ordering, locking, transactions, history,
+- Flyway migration ordering, locking, transactions, history,
   validation, status, target selection, and no-op replay;
 - tenant-bound outbox claim, expired-lease reclaim, and exact confirmation with
   database-principal attribution, rotating UUIDs, monotonic fencing, and
@@ -430,7 +430,7 @@ offers security-invoker workbench projections. A bounded recording routine
 accepts only quarantined sources and accepted or replayed replacements from the
 same tenant and specimen.
 Flyway
-Community 13.11.1 owns migration discovery, ordering, locking, transactions,
+OSS Edition 13.11.1 owns migration discovery, ordering, locking, transactions,
 history, validation, information, target selection, and replay. Cluster roles
 remain a separate privileged deployment concern. Flyway authenticates as the
 least-privilege `laboratory_migrator` login. Its released `afterConnect.sql`

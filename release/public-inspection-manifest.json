@@ -878,7 +878,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:8bc170cf31b88b6d04ec2dab18f8b0517df00d5bf181cebb6a28cfe61a984d25",
+      "aggregate_sha256": "sha256:64ae7a047569c4d9565126e2b3b37c438b3c3cd3fb04d9e8941f2c5f9b826b2a",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -967,8 +967,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:6752e31c3c341f4e961817861b39535a7d040ada9a1617ba2bf581ffe5ea38a6",
-          "size_bytes": 30336
+          "sha256": "sha256:90726d2243fc4bfb1770fdb1740c7cca9d26c2de10f0a6aa73e80933563f185f",
+          "size_bytes": 30328
         },
         {
           "path": "SECURITY.md",
@@ -987,8 +987,8 @@
         },
         {
           "path": "docs/architecture.md",
-          "sha256": "sha256:628b926d3ec3192e782ec8d79a1409dacc08799ab2bd84716a0454f4c724aff1",
-          "size_bytes": 14630
+          "sha256": "sha256:6f8fe0927410ce9dbf1e56b36318a1c799336499939f8158798f6921798eedff",
+          "size_bytes": 14632
         },
         {
           "path": "docs/branching-and-release.md",
@@ -997,8 +997,8 @@
         },
         {
           "path": "docs/data-primitive-corrective-ledger.md",
-          "sha256": "sha256:b9a5c26172462db8ba09e4ee4b4c5254c7181f7523b8caa0e093a00642165a3c",
-          "size_bytes": 34153
+          "sha256": "sha256:9b21e081a2189daf41cadeab17d661244428d0ac8fcd07157eaf0897df4c9f33",
+          "size_bytes": 34155
         },
         {
           "path": "docs/database-lifecycle-receiver.md",
@@ -1007,8 +1007,8 @@
         },
         {
           "path": "docs/database-migrations.md",
-          "sha256": "sha256:bf93be3bc3da2009b44420a13b8ca8d7d0c4705e54a827df9deb87a943f9072b",
-          "size_bytes": 16676
+          "sha256": "sha256:958dd9f15a770dbab830fb4a69062ae56f9a627221320f8fcd6106d9ccc002bd",
+          "size_bytes": 16805
         },
         {
           "path": "docs/database-model.md",
@@ -1082,13 +1082,13 @@
         },
         {
           "path": "first-receipt.json",
-          "sha256": "sha256:4ded77f71a57b623a6e08950e6d949b6001dc5f432313b9b84d63d5b7d432897",
-          "size_bytes": 6524
+          "sha256": "sha256:3c11eb21fa746bca4c67604d0bdcddea10dd71e5a4cc11430b7fab7f34337c95",
+          "size_bytes": 6526
         },
         {
           "path": "infra/README.md",
-          "sha256": "sha256:4501a5465e52bc3a9b881d62e9f817c1113e63bbad697eed8e642065698ae0b3",
-          "size_bytes": 7594
+          "sha256": "sha256:a871c144ee72e1b7f96245403fafc77442f1533e1b5c9e86bd7d48dfa689bfcf",
+          "size_bytes": 7596
         },
         {
           "path": "machine-node.json",
@@ -1234,7 +1234,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:cc4bf724af8b09fc93b705e6f802ad8cdd2d4ab7a8c90d34fa5d67ca0963b41f",
+    "aggregate_sha256": "sha256:fd9e93bffb9808ac0c00fda8c9389d46c447a1360f4bd68dfd4e2d15e8938434",
     "kind": "content_addressed_artifact_inventory"
   }
 }
