@@ -173,13 +173,15 @@ CURRENT_EXTERNAL_COORDINATE_DIGEST = (
     "sha256:ad699b5d7cb6c24e0d86b2dfbae5d3104d03fec8ee08cdd04c33f444376bcde1"
 )
 CURRENT_OBSERVATION_TIME = "2026-09-02T11:23:40Z"
-CURRENT_RECONCILIATION_TIME = "2026-10-02T22:14:32Z"
+CURRENT_RECONCILIATION_TIME = "2026-11-30T18:00:16Z"
 ACCEPTED_PRIOR_HOSTED_COMMIT = "205401a530e984e031bb2c52a1654c6b5f82bc6d"
 HISTORICAL_PRIOR_HOSTED_COMMIT = "ef3320686842a2c7f1ab98c12479c3ed7c5709f5"
 PREDECESSOR_DATABASE_HOSTED_COMMIT = "e15f0a37520b651cf83e856c3b9d67ab9f42cd9b"
 RETAINED_V005_HOSTED_COMMIT = "2d12b111edb86f1f16f02338933a827b767a687f"
 RETAINED_V007_HOSTED_COMMIT = "83889fa87b740d824e82f5c9ffb0c515e6823148"
-CURRENT_DATABASE_HOSTED_COMMIT = "ae213e7c01262431030a2a8d81129bed090f1376"
+FLYWAY_13_11_1_HOSTED_COMMIT = "d7a90a0d67f0e4c311e554e29836a35da50ea0da"
+HOSTED_FLYWAY_RECEIPT_CONTENT_DIGEST = "sha256:33cfb3b335af64d2aa1b602bd52495b173ba03bb112334ea2cabecd310a4aa29"
+RESOURCE_CLEANUP_HOSTED_COMMIT = "ae213e7c01262431030a2a8d81129bed090f1376"
 HOSTED_V007_RECEIPT_CONTENT_DIGEST = "sha256:23478818302eae8eaa27ea2b9608f1a5ec440d719afd649ecaa07f087b8478e4"
 OWNED_PG17_RECEIPT_CONTENT_DIGEST = "sha256:4fec7349b7729238ceeb86c6691fcbbbfa829dd465ec9a90a9197a5769e74e6e"
 HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST = "sha256:b9784aae8e4cd91c99c305d09ee2e0c871bc82b0e97d8c58df75766a1d0144cc"
@@ -407,7 +409,9 @@ def classify_hosted_postgresql_receipt_binding(
     repository_version = hosted_bindings.get("repository")
     observed_commit = str(hosted_bindings.get("repository_commit", ""))
     if repository_version == "0.3.2":
-        if observed_commit == CURRENT_DATABASE_HOSTED_COMMIT:
+        if observed_commit == FLYWAY_13_11_1_HOSTED_COMMIT:
+            return "observed_flyway_13_11_1_artifacts"
+        if observed_commit == RESOURCE_CLEANUP_HOSTED_COMMIT:
             return "observed_resource_cleanup_artifacts"
         if observed_commit == RETAINED_V007_HOSTED_COMMIT:
             return "observed_v007_artifacts"
@@ -440,6 +444,7 @@ def validate_hosted_postgresql_coordinate_state(
     """Keep the active database state aligned with its receipt generation."""
 
     expected_states = {
+        "observed_flyway_13_11_1_artifacts": "flyway_13_11_1_database_artifacts_observed",
         "observed_resource_cleanup_artifacts": "resource_cleanup_database_artifacts_observed",
         "observed_v007_artifacts": "v007_database_artifacts_observed",
         "observed_v005_artifacts": "v005_observed_successor_candidate",
@@ -572,6 +577,8 @@ def validate_current_database_observations() -> None:
             HOSTED_V007_RECEIPT_CONTENT_DIGEST,
             (file_digest(ROOT / "receipts/postgresql-v007-plan-observations.json"),),
         ),
+        ("receipts/hosted-postgresql-resource-cleanup-proof.json", HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST,
+         (file_digest(ROOT / "receipts/postgresql-resource-cleanup-plan-observations.json"),)),
         ("receipts/owned-postgresql17-recovery-proof.json", OWNED_PG17_RECEIPT_CONTENT_DIGEST, ()),
         ("receipts/owned-postgresql17-resource-cleanup-proof.json", OWNED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST, ()),
     ):
@@ -582,16 +589,17 @@ def validate_current_database_observations() -> None:
         )
 
     hosted = json.loads(
-        (ROOT / "receipts/hosted-postgresql-resource-cleanup-proof.json").read_text(encoding="utf-8")
+        (ROOT / "receipts/hosted-postgresql-flyway-13.11.1-proof.json").read_text(encoding="utf-8")
     )
     validate_observed_execution_receipt(
         hosted,
-        observed_content_digest=HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST,
+        observed_content_digest=HOSTED_FLYWAY_RECEIPT_CONTENT_DIGEST,
         current_artifact_digests=tuple(file_digest(ROOT / path) for path in (
             "release/bounded-caller-bindings.json",
             "database/flyway-release.json",
             "database/flyway-artifact-inventory.json",
-            "receipts/postgresql-resource-cleanup-plan-observations.json",
+            "receipts/postgresql-flyway-13.11.1-plan-observations.json",
+            "infra/migrator.Dockerfile",
             ".github/workflows/ci.yml",
         )),
     )
@@ -927,9 +935,9 @@ def validate_promotion_lifecycle(
     }
     expected_development_observation = {
         "scope": "database_artifacts",
-        "coordinate_state": "resource_cleanup_database_artifacts_observed",
-        "flyway_version": "13.8.1",
-        "receipt": "receipts/hosted-postgresql-resource-cleanup-proof.json",
+        "coordinate_state": "flyway_13_11_1_database_artifacts_observed",
+        "flyway_version": "13.11.1",
+        "receipt": "receipts/hosted-postgresql-flyway-13.11.1-proof.json",
     }
     if (
         machine.get("lifecycle_state") != "post_release_development"
@@ -1465,9 +1473,9 @@ def validate_manifests() -> None:
         set(database_hosted_evidence)
         != {"receipt_path", "coordinate_state", "promotion_signal"}
         or database_hosted_evidence.get("receipt_path")
-        != "receipts/hosted-postgresql-resource-cleanup-proof.json"
+        != "receipts/hosted-postgresql-flyway-13.11.1-proof.json"
         or database_hosted_evidence.get("coordinate_state")
-        != "resource_cleanup_database_artifacts_observed"
+        != "flyway_13_11_1_database_artifacts_observed"
         or database_hosted_evidence.get("promotion_signal")
         != "implementation-validation"
     ):
@@ -1806,12 +1814,7 @@ def validate_manifests() -> None:
             "migration_authenticated_login": "laboratory_migrator",
             "migration_role": "laboratory_owner",
         }
-        if (
-            hosted_bindings != current_bindings
-            or migration_release["flyway_version"] != "13.8.1"
-            or migration_release["container_image"]
-            != current_bindings["flyway_image"]
-        ):
+        if hosted_bindings != current_bindings:
             raise AssertionError(
                 "retained hosted PostgreSQL receipt requires the exact observed "
                 "Flyway 13.8.1 source, run, and artifact bindings"

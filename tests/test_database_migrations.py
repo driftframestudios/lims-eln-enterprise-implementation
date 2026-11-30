@@ -42,7 +42,7 @@ class DatabaseMigrationTests(unittest.TestCase):
     def test_flyway_release_is_version_and_digest_pinned(self) -> None:
         release = json.loads(RELEASE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(release["migration_product"], "Flyway Community")
-        self.assertEqual(release["flyway_version"], "13.8.1")
+        self.assertEqual(release["flyway_version"], "13.11.1")
         self.assertRegex(
             release["container_image"],
             rf"^flyway/flyway:{re.escape(release['flyway_version'])}"
@@ -128,12 +128,12 @@ class DatabaseMigrationTests(unittest.TestCase):
             {"receipt_path", "coordinate_state", "promotion_signal"},
         )
         self.assertEqual(
-            coordinate["receipt_path"], "receipts/hosted-postgresql-resource-cleanup-proof.json"
+            coordinate["receipt_path"], "receipts/hosted-postgresql-flyway-13.11.1-proof.json"
         )
         self.assertEqual(coordinate["promotion_signal"], "implementation-validation")
         self.assertEqual(
             coordinate["coordinate_state"],
-            "resource_cleanup_database_artifacts_observed",
+            "flyway_13_11_1_database_artifacts_observed",
         )
         self.assertEqual(
             receipt["release_claim_id"],
@@ -149,9 +149,10 @@ class DatabaseMigrationTests(unittest.TestCase):
             "https://github.com/driftframestudios/"
             "lims-eln-enterprise-implementation/actions/runs/37071257377",
         )
-        self.assertEqual(bindings["flyway"], release["flyway_version"])
+        current = json.loads((ROOT / coordinate["receipt_path"]).read_bytes())["version_bindings"]
+        self.assertEqual(current["flyway"], release["flyway_version"])
         self.assertEqual(
-            bindings["flyway_image"],
+            current["flyway_image"],
             release["container_image"],
         )
         self.assertEqual(receipt["observed_at"], "2026-10-02T22:14:32Z")
