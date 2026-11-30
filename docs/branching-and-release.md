@@ -54,7 +54,7 @@ both long-lived branches retain the correction.
 `release/public-inspection-manifest.json` records the exact repository bytes
 in the post-release development carrier. Its `release_subject` names the
 immutable v0.3.2 tag object and accepted source coordinate separately. The
-current inventory carries the exact Flyway 13.11.1 source and its observed
+current inventory carries the exact Flyway 13.13.0 source and its observed
 hosted database receipt without adding those post-release bytes to the signed
 release subject. The
 ordered inventory covers runtime source,

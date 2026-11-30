@@ -42,7 +42,7 @@ class DatabaseMigrationTests(unittest.TestCase):
     def test_flyway_release_is_version_and_digest_pinned(self) -> None:
         release = json.loads(RELEASE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(release["migration_product"], "Flyway Community")
-        self.assertEqual(release["flyway_version"], "13.11.1")
+        self.assertEqual(release["flyway_version"], "13.13.0")
         self.assertRegex(
             release["container_image"],
             rf"^flyway/flyway:{re.escape(release['flyway_version'])}"
@@ -128,12 +128,12 @@ class DatabaseMigrationTests(unittest.TestCase):
             {"receipt_path", "coordinate_state", "promotion_signal"},
         )
         self.assertEqual(
-            coordinate["receipt_path"], "receipts/hosted-postgresql-setup-python-7.1.0-proof.json"
+            coordinate["receipt_path"], "receipts/hosted-postgresql-flyway-13.13.0-proof.json"
         )
         self.assertEqual(coordinate["promotion_signal"], "implementation-validation")
         self.assertEqual(
             coordinate["coordinate_state"],
-            "flyway_13_11_1_database_artifacts_observed",
+            "flyway_13_13_0_database_artifacts_observed",
         )
         self.assertEqual(
             receipt["release_claim_id"],
