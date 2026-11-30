@@ -494,7 +494,7 @@
       "responsibility": "Runtime, telemetry, infrastructure, and exclusion configuration that shapes deployment and protected-material handling."
     },
     {
-      "aggregate_sha256": "sha256:b95e03c763e4301cb75bb539c29162c511c8982bdd7a101c15a1f4ae0fb01869",
+      "aggregate_sha256": "sha256:fd94ffc08be9725ff7583a73a2f4078c5fe0101bc2747ef412dbf35eef82da4a",
       "artifacts": [
         {
           "path": ".github/workflows/ci.yml",
@@ -573,8 +573,8 @@
         },
         {
           "path": "scripts/validate_repository.py",
-          "sha256": "sha256:574baa5c5a2db217dda4ade67402d3f00a0108a5b4288d201c08d91746c105ed",
-          "size_bytes": 89138
+          "sha256": "sha256:c10949eb26296f269b4c820b6404db2186020d08ab14808bf41614d788882a99",
+          "size_bytes": 89510
         },
         {
           "path": "tests/__init__.py",
@@ -648,8 +648,8 @@
         },
         {
           "path": "tests/test_database_observation_receipts.py",
-          "sha256": "sha256:a914e43c072415fa578e07adf718ac2bb0b8a3b6d7eedcef746df63419b5c670",
-          "size_bytes": 10334
+          "sha256": "sha256:b9ad03e760c0556fa5c098c36fae0009548f33349d45b80c48208552b24bf19b",
+          "size_bytes": 10638
         },
         {
           "path": "tests/test_database_resource_cleanup.py",
@@ -801,7 +801,7 @@
       "responsibility": "Repository validation and tests for tenant isolation, scientific correctness, replay, recovery, and delivery evidence."
     },
     {
-      "aggregate_sha256": "sha256:f50d203d31ed76c5458472caac354e3c8c4cb8a11384909ad66220cfb4a5ccc3",
+      "aggregate_sha256": "sha256:40a8a833eaea6b224982c1b00087c634468e31d373c57f5aea55cc64e916743d",
       "artifacts": [
         {
           "path": "receipts/hosted-postgresql-flyway-13.11.1-proof.json",
@@ -879,6 +879,11 @@
           "size_bytes": 3488
         },
         {
+          "path": "receipts/python-3.15-flyway-13.11.1-workbench-proof.json",
+          "sha256": "sha256:d4ba45a67493c45fe33064a8b3476abf2eae761aa57a6d64c7b450713ce8417e",
+          "size_bytes": 3740
+        },
+        {
           "path": "receipts/python-3.15-workbench-image-proof.json",
           "sha256": "sha256:b5de69d0ffd6cbf373cb8a6b66fbcf93fb8767f04e09ccfc58b8cd712fe188ef",
           "size_bytes": 2918
@@ -888,7 +893,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:48a04ad9d36c185b1ff539c7df931cc6adb17920cc2fe037eed7d885ddc623b2",
+      "aggregate_sha256": "sha256:2c9f4e98989fe68819c4b6d7de26fc221b78a8c296f131889c8a7486465ed4a3",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -1052,8 +1057,8 @@
         },
         {
           "path": "docs/runbooks/local-container-entry.v0.1.md",
-          "sha256": "sha256:6afba625394c6c67bf4f789112a50676bde606e06739241cc776a1780da73e01",
-          "size_bytes": 14237
+          "sha256": "sha256:0e4a86c2ea0ee4aa01be27f59279a9bcad9426151ef75f7c9697a0cccc63b9c3",
+          "size_bytes": 14299
         },
         {
           "path": "docs/runbooks/local-observation-export.v0.1.md",
@@ -1244,7 +1249,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:d9832515eb083c24d61b8eebe675168cd0ba8c8ca2bd694f30f7d164cc694de2",
+    "aggregate_sha256": "sha256:035b311d01b45f1bb53ca256ba1f20ff0e4296895ea4d7a40b3cfea5a7c13f68",
     "kind": "content_addressed_artifact_inventory"
   }
 }

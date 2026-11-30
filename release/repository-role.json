@@ -12,7 +12,7 @@
     "promotion_signal": "implementation-validation"
   },
   "external_contract_coordinate_digest": "sha256:9a784e4fe63636b32daf2e7deaf9f0b44d41db86f1c910166baecc527bdb9840",
-  "public_inspection_manifest_digest": "sha256:35ab9d1e2651ce7864eb5be4ea0a0652091565caaf610083692e8a982812e95b",
+  "public_inspection_manifest_digest": "sha256:cab1f003f3f4710b91a6b776dcf7eb4c96fc4a60967ebcfd02b0de430ffcd451",
   "open_receipt_ledger_digest": "sha256:41fabadcf31d22439f410575af3bb041b37ac0124927508484aca0818ecaefad",
   "selected_future_closure_digest": "sha256:33bcc14da24309b7716728b3f0204008e8f7ebf58de75f9e40a5986b421f06b5",
   "comparison_return": {
