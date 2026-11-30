@@ -10,6 +10,7 @@ from unittest.mock import patch
 from scripts.validate_repository import (
     HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST,
     HOSTED_FLYWAY_RECEIPT_CONTENT_DIGEST,
+    HOSTED_SETUP_PYTHON_RECEIPT_CONTENT_DIGEST,
     HOSTED_V007_RECEIPT_CONTENT_DIGEST,
     OWNED_PG17_RECEIPT_CONTENT_DIGEST,
     OWNED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST,
@@ -39,6 +40,7 @@ class DatabaseObservationReceiptTests(unittest.TestCase):
             for path, digest in (
                 ("receipts/hosted-postgresql-v007-proof.json", HOSTED_V007_RECEIPT_CONTENT_DIGEST),
                 ("receipts/owned-postgresql17-recovery-proof.json", OWNED_PG17_RECEIPT_CONTENT_DIGEST),
+                ("receipts/hosted-postgresql-setup-python-7.1.0-proof.json", HOSTED_SETUP_PYTHON_RECEIPT_CONTENT_DIGEST),
                 ("receipts/hosted-postgresql-flyway-13.11.1-proof.json", HOSTED_FLYWAY_RECEIPT_CONTENT_DIGEST),
                 ("receipts/hosted-postgresql-resource-cleanup-proof.json", HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST),
                 ("receipts/owned-postgresql17-resource-cleanup-proof.json", OWNED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST),
@@ -109,6 +111,7 @@ class DatabaseObservationReceiptTests(unittest.TestCase):
         for relative_path in (
             "receipts/hosted-postgresql-v007-proof.json",
             "receipts/owned-postgresql17-recovery-proof.json",
+            "receipts/hosted-postgresql-setup-python-7.1.0-proof.json",
             "receipts/hosted-postgresql-flyway-13.11.1-proof.json",
             "receipts/hosted-postgresql-resource-cleanup-proof.json",
             "receipts/owned-postgresql17-resource-cleanup-proof.json",
@@ -136,6 +139,7 @@ class DatabaseObservationReceiptTests(unittest.TestCase):
             "database/flyway-artifact-inventory.json", "receipts/postgresql-resource-cleanup-plan-observations.json",
             "infra/application.Dockerfile", "uv.lock", "scripts/prepare_container_context.py", "infra/docker-compose.yml",
             "infra/run-flyway-with-secret.sh", "infra/secret-files.sh",
+            "receipts/postgresql-setup-python-7.1.0-plan-observations.json",
             "receipts/postgresql-flyway-13.11.1-plan-observations.json", "infra/migrator.Dockerfile",
             ".github/workflows/ci.yml", "database/provision_cluster_roles.sql", "sql/V007__pending_outbox_specimen_index.sql",
         ):

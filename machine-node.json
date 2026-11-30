@@ -70,7 +70,7 @@
     "scope": "database_artifacts",
     "coordinate_state": "flyway_13_11_1_database_artifacts_observed",
     "flyway_version": "13.11.1",
-    "receipt": "receipts/hosted-postgresql-flyway-13.11.1-proof.json"
+    "receipt": "receipts/hosted-postgresql-setup-python-7.1.0-proof.json"
   },
   "first_receipt_contract_id": "FIRST-RCP-IMPLEMENTATION-001",
   "open_receipts": [
