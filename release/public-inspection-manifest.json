@@ -868,7 +868,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:2d9a7ec534bb145c1e7fe69ea0715fbbbb344df2994188238e5787102cf1d332",
+      "aggregate_sha256": "sha256:653a935dbd43b1821f22efb5ac60c5da7c3e53dbbbbbedd5d35c9a1b8ebf8551",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -957,8 +957,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:76556a93660d6f53f499dd1e799d7906933de00536492710302815f65570aa45",
-          "size_bytes": 21270
+          "sha256": "sha256:d1cc087ad233e7c8c16d38f22509551523f3cccb0a7295c446eb8aa02161e6d1",
+          "size_bytes": 21390
         },
         {
           "path": "SECURITY.md",
@@ -1012,8 +1012,8 @@
         },
         {
           "path": "docs/golden-specimen-workbench.md",
-          "sha256": "sha256:0d786ae2b0170a0f69f86a452d383f68f614e74b647738e30ba63e3a79f1d974",
-          "size_bytes": 9195
+          "sha256": "sha256:9370a6bbd71d759fe4859bc6a7424fca17233b3abecd98393fbda4243bfe9523",
+          "size_bytes": 9306
         },
         {
           "path": "docs/offline-administrative-journey.md",
@@ -1047,8 +1047,8 @@
         },
         {
           "path": "docs/runbooks/local-workbench-entry.v0.1.md",
-          "sha256": "sha256:3baefb2764d297ce7ec053a5575c5881212a12295dbd31bf4e4a83b3a96b11c6",
-          "size_bytes": 12008
+          "sha256": "sha256:69a6b8dcc365dd320bfb91cb5ff8c1dcac7c1834977209d374e0dc0f80681059",
+          "size_bytes": 12223
         },
         {
           "path": "docs/runbooks/migration-cutover-and-restore.md",
@@ -1229,7 +1229,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:c99d98f9e0a2edf3cf5f4a6928fb6ccf4f99eaae944231f6c0a95e6d57b0d14c",
+    "aggregate_sha256": "sha256:0adac64dc0f51539239ec99e94d8e38b5dac886983e7649d047256ab9fb3de96",
     "kind": "content_addressed_artifact_inventory"
   }
 }

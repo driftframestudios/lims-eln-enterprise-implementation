@@ -74,8 +74,9 @@ configuration, isolation, first-download versus repeat execution, and recovery.
 The [owned database restart proof](docs/runbooks/owned-database-restart.v0.1.md)
 creates private disposable clusters to exercise fast shutdown, immediate crash
 recovery, retained state, replay, and pending-transaction rollback.
-The [package handoff](docs/runbooks/program-package-handoff.v0.1.md) owns exact
-Program 0.4.0 receiving evidence. This `develop` entry is a candidate for the
+The [package handoff](docs/runbooks/program-package-handoff.v0.1.md) records the
+earlier Program 0.4.0 receiving evidence. The [current external contract
+coordinate](release/external-contract-coordinates.json) owns the 0.6.1 binding. This `develop` entry is a candidate for the
 next release; the signed release baseline retains its original scope.
 
 The [workbench guide](docs/golden-specimen-workbench.md) describes the API,
