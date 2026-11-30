@@ -494,7 +494,7 @@
       "responsibility": "Runtime, telemetry, infrastructure, and exclusion configuration that shapes deployment and protected-material handling."
     },
     {
-      "aggregate_sha256": "sha256:ff6a08535f1827a7be59a12d27b3af5f00dd3c7ac704c66a42891ecd81e75e2e",
+      "aggregate_sha256": "sha256:dc71066897943c06fcc6b5c961828ae337dc362e3697f690f361c7811e7a8fd2",
       "artifacts": [
         {
           "path": ".github/workflows/ci.yml",
@@ -503,7 +503,7 @@
         },
         {
           "path": ".github/workflows/pull-request.yml",
-          "sha256": "sha256:4469520f9a97d811e37914a182f4073473cbf5243b5244bbf2e54dbcf9c40857",
+          "sha256": "sha256:6c3806cdfba70d3176622217c1f817c6ecd1d53e14ee8bebf18b083614764c58",
           "size_bytes": 909
         },
         {
@@ -533,7 +533,7 @@
         },
         {
           "path": "scripts/check_automation_contract.py",
-          "sha256": "sha256:487136d79549e2c650b05943aad2215687d89cd7126682e6fbea1d76462b301e",
+          "sha256": "sha256:bf71d5b85f49e47ff00e7dffb1651ac5dccd77f3efd8d525a22f80420a4cdd47",
           "size_bytes": 17383
         },
         {
@@ -613,7 +613,7 @@
         },
         {
           "path": "tests/test_branch_flow.py",
-          "sha256": "sha256:bed10ed36cbeb6ef0474be30724b44312b6985c45f5f780eb02f1978cf39cab4",
+          "sha256": "sha256:90d63603674a27fbca4bc896ccc4bf1d80ea6403f69d24e81f04eadd32bbc97c",
           "size_bytes": 27298
         },
         {
@@ -1224,7 +1224,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:57dd2f16a612ff9fa97d9a44d7bfbcf0e5705f96114a7733bb492deaf594e9a3",
+    "aggregate_sha256": "sha256:dffca9cb0d9b41dfb5d394283df93cf1edc263825bed0770b871f5f1e348795f",
     "kind": "content_addressed_artifact_inventory"
   }
 }
