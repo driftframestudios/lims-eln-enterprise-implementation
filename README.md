@@ -38,8 +38,8 @@ signed `v0.3.2` subject remains the accepted release baseline while current
 
 | Branch | Role | Evidence route |
 | --- | --- | --- |
-| `main` | Preserves the observed v0.3.2 release baseline | [`0.3.2 promotion observation`](receipts/promotion-observation-v0.3.2.json) |
-| `develop` | Integrates the post-release workbench, the exact hosted PostgreSQL observation for the Flyway 13.8.1 source coordinate, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
+| `main` | Preserves the signed v0.3.2 baseline and verifies the V005 runtime on Python 3.15.2 and Flyway 13.13.0 | [`0.3.2 promotion observation`](receipts/promotion-observation-v0.3.2.json) |
+| `develop` | Integrates the post-release workbench, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
 
 The [`Coordination Horizon`](COORDINATION-HORIZON.json) identifies additional
 configured-environment qualification and accountable-role acceptance as the
@@ -166,7 +166,7 @@ boundaries.
 gives a reviewer one deterministic inventory for the repository-owned
 post-release source state. The separate `release_subject` retains the
 immutable v0.3.2 tag object and accepted source coordinate. The current
-inventory includes the exact Flyway 13.8.1 source and its separately observed
+inventory includes the exact Flyway 13.13.0 source and its separately observed
 hosted database receipt without recasting that post-release work as part of the
 signed release. It binds every current
 FastAPI and domain source, Flyway V001 through
@@ -396,7 +396,7 @@ offers security-invoker workbench projections. A bounded recording routine
 accepts only quarantined sources and accepted or replayed replacements from the
 same tenant and specimen.
 Flyway
-Community 13.8.1 owns migration discovery, ordering, locking, transactions,
+OSS Edition 13.13.0 owns migration discovery, ordering, locking, transactions,
 history, validation, information, target selection, and replay. Cluster roles
 remain a separate privileged deployment concern. Flyway authenticates as the
 least-privilege `laboratory_migrator` login. Its released `afterConnect.sql`

@@ -11,7 +11,9 @@ import unittest
 
 from scripts.validate_repository import (
     classify_hosted_postgresql_receipt_binding,
-    validate_current_hosted_postgresql_receipt_contract,
+    HOSTED_DATABASE_CONTENT_DIGEST,
+    HOSTED_DATABASE_RECEIPT,
+    validate_observed_execution_receipt,
     validate_hosted_postgresql_coordinate_state,
     validate_promotion_candidate_schema,
     validate_promotion_lifecycle,
@@ -97,7 +99,7 @@ class PromotionLifecycleTests(unittest.TestCase):
                 )
 
     def test_hosted_receipt_version_and_commit_stay_bound(self) -> None:
-        hosted = load("receipts/hosted-postgresql-proof.json")["version_bindings"]
+        hosted = load(HOSTED_DATABASE_RECEIPT)["version_bindings"]
         self.assertEqual(
             "current_database_artifacts",
             classify_hosted_postgresql_receipt_binding(hosted),
@@ -150,8 +152,8 @@ class PromotionLifecycleTests(unittest.TestCase):
                     )
 
     def test_current_hosted_receipt_requires_complete_exact_evidence(self) -> None:
-        receipt = load("receipts/hosted-postgresql-proof.json")
-        validate_current_hosted_postgresql_receipt_contract(receipt)
+        receipt = load(HOSTED_DATABASE_RECEIPT)
+        validate_observed_execution_receipt(receipt, observed_content_digest=HOSTED_DATABASE_CONTENT_DIGEST)
 
         mutations = {
             "performer identity": lambda item: item.__setitem__(
@@ -167,9 +169,9 @@ class PromotionLifecycleTests(unittest.TestCase):
                 mutate(changed)
                 with self.assertRaisesRegex(
                     AssertionError,
-                    "exact identity and complete evidence set",
+                    "exact recorded evidence",
                 ):
-                    validate_current_hosted_postgresql_receipt_contract(changed)
+                    validate_observed_execution_receipt(changed, observed_content_digest=HOSTED_DATABASE_CONTENT_DIGEST)
 
     def test_candidate_coordinate_drift_is_visible(self) -> None:
         records = self.records()
