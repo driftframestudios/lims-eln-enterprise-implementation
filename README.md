@@ -239,7 +239,7 @@ worker crash/reclaim, stale-fence rejection, and the durable FastAPI workbench's
 restart, exact replay, changed-content collision, tenant isolation, rollback,
 instrument recovery, and canonical-digest checks.
 
-The [Flyway 13.11.1 receipt](receipts/hosted-postgresql-flyway-13.11.1-proof.json) records the clean V007 build and V003 upgrade. Its [plan observations](receipts/postgresql-flyway-13.11.1-plan-observations.json) carry the measurements from both jobs.
+The [hosted database receipt](receipts/hosted-postgresql-setup-python-7.1.0-proof.json) records the clean V007 build and V003 upgrade using Flyway 13.11.1 and setup-python 7.1.0. Its [plan observations](receipts/postgresql-setup-python-7.1.0-plan-observations.json) carry the measurements from both jobs. The [preceding Flyway receipt](receipts/hosted-postgresql-flyway-13.11.1-proof.json) retains the earlier workflow coordinate.
 
 The earlier [resource cleanup hosted receipt](receipts/hosted-postgresql-resource-cleanup-proof.json)
 records successful PostgreSQL 17.10 and Flyway 13.8.1 clean/upgrade database jobs
