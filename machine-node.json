@@ -26,7 +26,7 @@
     {
       "contract_id": "IMPLEMENTATION-DATABASE-MIGRATIONS-001",
       "version": "1.0.0",
-      "digest": "sha256:f45984fa16da8289f51df68613600c5557bc3b79c7939f4c8788a2aed26707ca"
+      "digest": "sha256:fa887d64f7ca3ab7b9a6528745b8c0426da0b7d43c9743d30cc4de0bd01d7db4"
     },
     {
       "contract_id": "IMPLEMENTATION-OPEN-RECEIPTS-001",
@@ -68,9 +68,9 @@
   },
   "current_development_observation": {
     "scope": "database_artifacts",
-    "coordinate_state": "flyway_13_11_1_database_artifacts_observed",
-    "flyway_version": "13.11.1",
-    "receipt": "receipts/hosted-postgresql-setup-python-7.1.0-proof.json"
+    "coordinate_state": "flyway_13_13_0_database_artifacts_observed",
+    "flyway_version": "13.13.0",
+    "receipt": "receipts/hosted-postgresql-flyway-13.13.0-proof.json"
   },
   "first_receipt_contract_id": "FIRST-RCP-IMPLEMENTATION-001",
   "open_receipts": [

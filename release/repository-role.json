@@ -5,14 +5,14 @@
   "release_state": "post_release_development",
   "external_release": "implementation-v0.3.2",
   "bounded_caller_binding_digest": "sha256:6cdbf53a82197f61f3e13e421da6aa75ec0253e7b1f8d996f97b7893f2250d5e",
-  "database_flyway_release_digest": "sha256:f45984fa16da8289f51df68613600c5557bc3b79c7939f4c8788a2aed26707ca",
+  "database_flyway_release_digest": "sha256:fa887d64f7ca3ab7b9a6528745b8c0426da0b7d43c9743d30cc4de0bd01d7db4",
   "database_hosted_evidence": {
-    "receipt_path": "receipts/hosted-postgresql-setup-python-7.1.0-proof.json",
-    "coordinate_state": "flyway_13_11_1_database_artifacts_observed",
+    "receipt_path": "receipts/hosted-postgresql-flyway-13.13.0-proof.json",
+    "coordinate_state": "flyway_13_13_0_database_artifacts_observed",
     "promotion_signal": "implementation-validation"
   },
   "external_contract_coordinate_digest": "sha256:9a784e4fe63636b32daf2e7deaf9f0b44d41db86f1c910166baecc527bdb9840",
-  "public_inspection_manifest_digest": "sha256:f3b769685e83d98a7497df2dd853d2acbe80ada12ceeb2248bf424656538450f",
+  "public_inspection_manifest_digest": "sha256:4ffdd0166ddafdcaa08c40da69f842c32b0718147b2820eec777f02e523a30a8",
   "open_receipt_ledger_digest": "sha256:41fabadcf31d22439f410575af3bb041b37ac0124927508484aca0818ecaefad",
   "selected_future_closure_digest": "sha256:33bcc14da24309b7716728b3f0204008e8f7ebf58de75f9e40a5986b421f06b5",
   "comparison_return": {
