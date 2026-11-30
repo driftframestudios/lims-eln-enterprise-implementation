@@ -494,11 +494,11 @@
       "responsibility": "Runtime, telemetry, infrastructure, and exclusion configuration that shapes deployment and protected-material handling."
     },
     {
-      "aggregate_sha256": "sha256:fd94ffc08be9725ff7583a73a2f4078c5fe0101bc2747ef412dbf35eef82da4a",
+      "aggregate_sha256": "sha256:ae5fd67f2a86fcffb189113d44a5224d025c1e3a6201367363de80c31991283c",
       "artifacts": [
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "sha256:89959220cf672dfe4e91d0ff030056a50832cad756f3d4d83e63afaee39ccf1c",
+          "sha256": "sha256:b245a2a81252201aa7ccf8d88045284af86dccfbd70a518f4e2b5dd886f4ec2b",
           "size_bytes": 34810
         },
         {
@@ -573,8 +573,8 @@
         },
         {
           "path": "scripts/validate_repository.py",
-          "sha256": "sha256:c10949eb26296f269b4c820b6404db2186020d08ab14808bf41614d788882a99",
-          "size_bytes": 89510
+          "sha256": "sha256:44f7b02ed46c1221699ce7109e38417c490608698a891191b5d302aa8ba33e3f",
+          "size_bytes": 89972
         },
         {
           "path": "tests/__init__.py",
@@ -643,13 +643,13 @@
         },
         {
           "path": "tests/test_database_migrations.py",
-          "sha256": "sha256:b535fa6b34ca611bcaaa068887305087c0c54a70b0ae088c446589094bc52654",
-          "size_bytes": 15037
+          "sha256": "sha256:f8307b2cbb602c114233d3506406238022d543dd60a3849945c90deec8b64146",
+          "size_bytes": 15041
         },
         {
           "path": "tests/test_database_observation_receipts.py",
-          "sha256": "sha256:b9ad03e760c0556fa5c098c36fae0009548f33349d45b80c48208552b24bf19b",
-          "size_bytes": 10638
+          "sha256": "sha256:5c106e48541ec6050a8dd0b7375166e51f6241ae193c64a663da30fd4ec8edea",
+          "size_bytes": 10957
         },
         {
           "path": "tests/test_database_resource_cleanup.py",
@@ -801,7 +801,7 @@
       "responsibility": "Repository validation and tests for tenant isolation, scientific correctness, replay, recovery, and delivery evidence."
     },
     {
-      "aggregate_sha256": "sha256:40a8a833eaea6b224982c1b00087c634468e31d373c57f5aea55cc64e916743d",
+      "aggregate_sha256": "sha256:00c0ba66ad339bf4c433c2ebf24ef8b0661a8e093505020d9b12cc6919246c68",
       "artifacts": [
         {
           "path": "receipts/hosted-postgresql-flyway-13.11.1-proof.json",
@@ -817,6 +817,11 @@
           "path": "receipts/hosted-postgresql-resource-cleanup-proof.json",
           "sha256": "sha256:ab4b015d8fad31655523bef5f3e93c6310af8cbe9b2a03943342ca96a02e098b",
           "size_bytes": 5889
+        },
+        {
+          "path": "receipts/hosted-postgresql-setup-python-7.1.0-proof.json",
+          "sha256": "sha256:a7bcadf29b0baf6f61a63a1035326dd665f9584817e7229acc2364a0a35d1d31",
+          "size_bytes": 4819
         },
         {
           "path": "receipts/hosted-postgresql-v007-proof.json",
@@ -864,6 +869,11 @@
           "size_bytes": 2763
         },
         {
+          "path": "receipts/postgresql-setup-python-7.1.0-plan-observations.json",
+          "sha256": "sha256:15edd2d726c74da620757a1758151f1f8f27f9832d8997de1b15ebbc6a69682c",
+          "size_bytes": 2760
+        },
+        {
           "path": "receipts/postgresql-v007-plan-observations.json",
           "sha256": "sha256:b7d9255e186f065c9b3b211e6ca09feb513dd2282e1a71d70b8c48e10b8a8a2f",
           "size_bytes": 2687
@@ -893,7 +903,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:2c9f4e98989fe68819c4b6d7de26fc221b78a8c296f131889c8a7486465ed4a3",
+      "aggregate_sha256": "sha256:74df3f17e710d9daf39b0b8b1adccc3dee31413ec862eb04c36e26f29c532074",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -967,7 +977,7 @@
         },
         {
           "path": "COORDINATION-HORIZON.json",
-          "sha256": "sha256:31405ddabda5fd9ed72f5947959f6b6b86f815d5ced98f7341f21d46c643d2d1",
+          "sha256": "sha256:aac77dad48f3015701981dcd1369d6b40571fc7fe7e524a0d52059b9fe9da2ec",
           "size_bytes": 7795
         },
         {
@@ -982,8 +992,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:90726d2243fc4bfb1770fdb1740c7cca9d26c2de10f0a6aa73e80933563f185f",
-          "size_bytes": 30328
+          "sha256": "sha256:b3f7fadd506aa1225bb54e52a3f2658055f39baa48a91cbe4dbbbf1404fcac7d",
+          "size_bytes": 30507
         },
         {
           "path": "SECURITY.md",
@@ -1097,7 +1107,7 @@
         },
         {
           "path": "first-receipt.json",
-          "sha256": "sha256:3c11eb21fa746bca4c67604d0bdcddea10dd71e5a4cc11430b7fab7f34337c95",
+          "sha256": "sha256:77a91aac6d848505cfbf038f61948e27f6cd17bad40a4b9f6a2f16b3703ad2e3",
           "size_bytes": 6526
         },
         {
@@ -1107,8 +1117,8 @@
         },
         {
           "path": "machine-node.json",
-          "sha256": "sha256:9f7fb648414fd30a05d9e7e8195aace20aec384475c19468e47d14207a896bdd",
-          "size_bytes": 5668
+          "sha256": "sha256:bd748935de6dc05ca1d8489663158953d3120e96449403848c42ab3180e13a5a",
+          "size_bytes": 5672
         },
         {
           "path": "provenance.json",
@@ -1249,7 +1259,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:035b311d01b45f1bb53ca256ba1f20ff0e4296895ea4d7a40b3cfea5a7c13f68",
+    "aggregate_sha256": "sha256:21b40bcebfb8a5c52e085c0c578f61ac6a22c964010e9a4dbffc4381856cc557",
     "kind": "content_addressed_artifact_inventory"
   }
 }

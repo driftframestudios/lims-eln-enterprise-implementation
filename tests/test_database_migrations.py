@@ -128,7 +128,7 @@ class DatabaseMigrationTests(unittest.TestCase):
             {"receipt_path", "coordinate_state", "promotion_signal"},
         )
         self.assertEqual(
-            coordinate["receipt_path"], "receipts/hosted-postgresql-flyway-13.11.1-proof.json"
+            coordinate["receipt_path"], "receipts/hosted-postgresql-setup-python-7.1.0-proof.json"
         )
         self.assertEqual(coordinate["promotion_signal"], "implementation-validation")
         self.assertEqual(
