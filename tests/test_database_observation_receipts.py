@@ -13,6 +13,8 @@ from scripts.validate_repository import (
     OWNED_PG17_RECEIPT_CONTENT_DIGEST,
     OWNED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST,
     OWNED_STREAM_OWNERSHIP_RECEIPT_CONTENT_DIGEST,
+    OWNED_IMAGE_LOCK_RECEIPT_CONTENT_DIGEST,
+    PYTHON_IMAGE_RECEIPT_CONTENT_DIGEST,
     file_digest,
     validate_current_database_observations,
     validate_observed_execution_receipt,
@@ -37,6 +39,8 @@ class DatabaseObservationReceiptTests(unittest.TestCase):
                 ("receipts/owned-postgresql17-recovery-proof.json", OWNED_PG17_RECEIPT_CONTENT_DIGEST),
                 ("receipts/hosted-postgresql-resource-cleanup-proof.json", HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST),
                 ("receipts/owned-postgresql17-resource-cleanup-proof.json", OWNED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST),
+                ("receipts/python-3.15-workbench-image-proof.json", PYTHON_IMAGE_RECEIPT_CONTENT_DIGEST),
+                ("receipts/owned-postgresql17-python-image-lock-proof.json", OWNED_IMAGE_LOCK_RECEIPT_CONTENT_DIGEST),
                 ("receipts/owned-postgresql17-stream-ownership-proof.json", OWNED_STREAM_OWNERSHIP_RECEIPT_CONTENT_DIGEST),
             )
         ]
@@ -103,6 +107,8 @@ class DatabaseObservationReceiptTests(unittest.TestCase):
             "receipts/owned-postgresql17-recovery-proof.json",
             "receipts/hosted-postgresql-resource-cleanup-proof.json",
             "receipts/owned-postgresql17-resource-cleanup-proof.json",
+            "receipts/owned-postgresql17-python-image-lock-proof.json",
+            "receipts/python-3.15-workbench-image-proof.json",
             "receipts/owned-postgresql17-stream-ownership-proof.json",
         ):
             target = ROOT / relative_path
@@ -122,6 +128,7 @@ class DatabaseObservationReceiptTests(unittest.TestCase):
         for relative_path in (
             "release/bounded-caller-bindings.json", "database/flyway-release.json",
             "database/flyway-artifact-inventory.json", "receipts/postgresql-resource-cleanup-plan-observations.json",
+            "infra/application.Dockerfile", "uv.lock", "scripts/prepare_container_context.py", "infra/docker-compose.yml",
             ".github/workflows/ci.yml", "database/provision_cluster_roles.sql", "sql/V007__pending_outbox_specimen_index.sql",
         ):
             target = ROOT / relative_path

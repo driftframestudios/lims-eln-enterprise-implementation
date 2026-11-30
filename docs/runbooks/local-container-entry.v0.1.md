@@ -16,10 +16,12 @@ credential files and its ordinary database role.
 
 ## Prepare exact artifacts and retained state
 
-Use Python 3.12, uv, Docker with Compose, and a local Program checkout containing
+Use Python 3.12 on the host, uv, Docker with Compose, and a local Program checkout containing
 the exact commit declared in `pyproject.toml`. Host Git credentials stay with
 their credential owner. Initial packages/images require network access;
 retained images and synchronized artifacts supply repeat execution.
+
+The [application image receipt](../../receipts/python-3.15-workbench-image-proof.json) records the Python 3.15.0 ARM64 image serving the PostgreSQL workbench and replaying a Golden Specimen. The [native restart receipt](../../receipts/owned-postgresql17-python-image-lock-proof.json) records recovery with the same dependency lock.
 
 Commit reviewed Enterprise source before building. The preparer archives exact
 Git commits, builds the two packages, exports hash-locked dependencies, and

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.1.0",
+  "intended_use_id": "INTENDED-USE-SYNTHETIC-REFERENCE",
+  "release_claim_id": "RELEASE-CLAIM-IMPLEMENTATION-0.3.2",
+  "evidence_mode": "observed",
+  "assurance_stage": "verified",
+  "receipt_id": "RECEIPT-PYTHON-315-WORKBENCH-IMAGE-001",
+  "claim_id": "CLAIM-CONTAINER-WORKBENCH-RUNTIME",
+  "environment": "local-compose-synthetic-postgresql",
+  "version_bindings": {
+    "repository": "0.3.2",
+    "repository_commit": "1a3aab98f0c2cb1ce8f916cf910a81ea23b8b6d2",
+    "program_commit": "83a97deb76b9a5636cc7da484d350d5556c51661",
+    "python": "3.15.0",
+    "application_base": "python:3.15.0-slim-bookworm@sha256:0e019bbdfb5d9874cb2389f1c2884b64aa2ac97c99960b5bc521cef978c0617d",
+    "application_image_id": "sha256:28cc3f15ffda8ae6901c79096ce7a28a34ed96310e5a2debd3a0d3c15b5a2145",
+    "platform": "linux/arm64",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "psycopg": "3.3.6",
+    "psycopg_implementation": "binary",
+    "postgresql_image": "postgres:17.10-alpine@sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193",
+    "flyway_image": "flyway/flyway:13.8.1-alpine@sha256:ca3c8eddac25811f84c9767c56a0610ce23cd4e61f59bb05778a78db42347b39",
+    "migration_head": "007",
+    "build_inputs_sha256": "2e61748a69cd13916b1a4e4f6e8f19c6378c37f868ea4b544977b95a26eed2c4"
+  },
+  "scenario_ids": [
+    "SCN-WORKBENCH-POSTGRESQL-READINESS",
+    "SCN-WORKBENCH-WORKBENCH-PAGE",
+    "SCN-WORKBENCH-GOLDEN-SPECIMEN-RELEASED",
+    "SCN-WORKBENCH-IDENTICAL-REPLAY",
+    "SCN-WORKBENCH-ONE-SPECIMEN-ONE-INSTRUMENT-RECEIPT"
+  ],
+  "artifact_digests": [
+    "sha256:4669d27e89525a83f84b860a3ff35d35b4308078098332799b7d131baf98a571",
+    "sha256:8fefc76bec4114793bb27a8cc56249cf15d0a5ad7411f6b88739044fb02316b5",
+    "sha256:8a2739f77a6fa02fc1d38c23fb92510f53a6d1eb6b40b17562a1e60798a73020",
+    "sha256:20a5369b7f5e6fbb1db47147492d1375098907fc35d7b4bd69754ece7d5e2f2a",
+    "sha256:2e61748a69cd13916b1a4e4f6e8f19c6378c37f868ea4b544977b95a26eed2c4",
+    "sha256:28cc3f15ffda8ae6901c79096ce7a28a34ed96310e5a2debd3a0d3c15b5a2145",
+    "sha256:e7a01051a6a9076496a9d19e2c198df0908b668f4abcd48b86ee21aacab764d8",
+    "sha256:9defc168654c7afa737fa224e72438b18cc93b14de006c696de7f9a11ca75f8e"
+  ],
+  "observed_at": "2026-11-30T18:03:44.110346+00:00",
+  "performer_id": "LOCAL-COMPOSE-WORKBENCH-PROOF",
+  "reviewer_id": "CODEX-INDEPENDENT-INTEGRATION-REVIEW",
+  "limitations": [
+    "The Linux ARM64 application used the binary-only hash-locked install and served its normal database-backed entrypoint. Replaying the same Golden Specimen request returned the same released record. The summary contained one specimen and one instrument receipt.",
+    "This run used a fresh synthetic PostgreSQL 17.10 database with the 13.8.1 migrator from the Python branch. Other architectures, combined image upgrades and production qualification have their own verification scope."
+  ]
+}
