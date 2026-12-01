@@ -42,7 +42,7 @@ separate privileged step. A one-shot, digest-pinned Flyway OSS Edition 13.13.0
 container then applies versioned migrations, validates their checksums through
 Flyway history, and exits. A following secret-bound step configures synthetic
 local role passwords and the tenant-verification key. The application proof
-waits for all three stages to complete successfully.
+waits for all stages to complete successfully.
 
 The exact 13.13.0 hosted receipt binds the selected source coordinate to its
 configured PostgreSQL proof. That proof builds the repository migrator image
