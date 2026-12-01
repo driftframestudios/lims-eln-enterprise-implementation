@@ -26,6 +26,8 @@ results, and review route. Verify the checked-in inventory directly:
 python3 scripts/build_public_inspection_manifest.py --check
 ```
 
+## Received contracts and comparison
+
 [`release/external-contract-coordinates.json`](release/external-contract-coordinates.json)
 binds the accepted Program package commit and scoped source digest together
 with the accepted Governance 2.2.0 tag object, commit, tree, and archive digest.
@@ -56,6 +58,8 @@ python3 scripts/validate_received_contracts.py \
   --comparison-source ../lims-eln-comparative-evidence
 ```
 
+## Configured database evidence
+
 The ordinary hosted pull-request proof remains self-contained and
 credential-free. Configured-environment receipts retain their own system, time,
 performer, reviewer, artifact, assurance, and limitation fields. Exact local
@@ -75,6 +79,8 @@ restart, exact replay, changed-content collision, tenant isolation, rollback,
 instrument recovery, and canonical-digest checks.
 
 The [hosted database receipt](receipts/hosted-postgresql-flyway-13.13.0-proof.json) records clean V007 migration and a V003 upgrade using Flyway 13.13.0. Its [plan observations](receipts/postgresql-flyway-13.13.0-plan-observations.json) carry both jobs’ measurements. The [preceding setup-python receipt](receipts/hosted-postgresql-setup-python-7.1.0-proof.json) preserves the 13.11.1 workflow observation.
+
+### Earlier database observations
 
 The earlier [resource cleanup hosted receipt](receipts/hosted-postgresql-resource-cleanup-proof.json)
 records successful PostgreSQL 17.10 and Flyway 13.8.1 clean/upgrade database jobs
