@@ -131,13 +131,6 @@ from a configured observation that binds those coordinates, representative
 scenarios, artifacts, limitations, review, and accountable intended-use
 acceptance.
 
-## Return
-
-Return to the [root orientation](../README.md) for current branch and release
-state, the [migration guide](../docs/database-migrations.md) for database
-evolution, or the [AWS runbook](../docs/runbooks/aws-runtime-configuration-and-secret-rotation.md)
-for configuration and secret-rotation operations.
-
 ## Native workbench receiver
 
 The [local entry runbook](../docs/runbooks/local-workbench-entry.v0.1.md) uses
@@ -147,3 +140,10 @@ adds the `workbench` profile, allowlisted contexts, retained external credential
 and a confined application service. Native and container services share runtime
 composition, tenant binding, and replay. Optional services have named profiles.
 Enterprise #43 records acceptance of the native and container journey and comparison export.
+
+## Return
+
+Return to the [root orientation](../README.md) for current branch and release
+state, the [migration guide](../docs/database-migrations.md) for database
+evolution, or the [AWS runbook](../docs/runbooks/aws-runtime-configuration-and-secret-rotation.md)
+for configuration and secret-rotation operations.

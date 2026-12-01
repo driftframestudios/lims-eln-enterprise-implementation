@@ -918,7 +918,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:6e4bed1b578726be3ed35d2916cb5e46dd46e065b5c7a3940cfd8d2b1d088949",
+      "aggregate_sha256": "sha256:4a7d1bc1df2f54d9d4607aabe210651d96852b7b82ab0452cdc9b076c2a6119d",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -1137,7 +1137,7 @@
         },
         {
           "path": "infra/README.md",
-          "sha256": "sha256:0414ac503743231ec9e417fd3cb7dab15462362c1bc04adece204cdfcfb86492",
+          "sha256": "sha256:193c3329728a9f44372d07712b78d4c55b386152aeb54aba60b857009bc4a8f5",
           "size_bytes": 7612
         },
         {
@@ -1284,7 +1284,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:75091520d23bed345f33cdd8f06874fb88cff5efad275a0cd9a5fc68fcdc5d34",
+    "aggregate_sha256": "sha256:9dc444c47fed0f543bdb358c8effeace59a7693785c0482887bfd07564d72d0d",
     "kind": "content_addressed_artifact_inventory"
   }
 }
