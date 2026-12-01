@@ -918,7 +918,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:b21791be500a36c2e0d57597724ff0f53bef2cb3d0bf09ab0fb524946f383ff4",
+      "aggregate_sha256": "sha256:6e4bed1b578726be3ed35d2916cb5e46dd46e065b5c7a3940cfd8d2b1d088949",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -1007,13 +1007,18 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:db4209d796f4c4f10c16a4a293bcd9a8eb29dcf683863eb46c0baeaa0208a6a2",
-          "size_bytes": 21295
+          "sha256": "sha256:d3b2eeed8731e2603e9e7742957817dd83c65df43cd62cd57f60d52122dc1b30",
+          "size_bytes": 17136
         },
         {
           "path": "SECURITY.md",
           "sha256": "sha256:274fd3099c88e8d96d73985a55ecffcfaa680b7d49dc07821c3cdc18a53a306f",
           "size_bytes": 1404
+        },
+        {
+          "path": "docs/BOUNDED-CALLER.md",
+          "sha256": "sha256:3b2468a55e1598cab420db8bf8772a56f1dbc2128554f5d28330764c3da31a78",
+          "size_bytes": 4401
         },
         {
           "path": "docs/README.md",
@@ -1279,7 +1284,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:c23a0a7b400e721f1a691131171bf729817f188c95a39b4a7675067e13dd3464",
+    "aggregate_sha256": "sha256:75091520d23bed345f33cdd8f06874fb88cff5efad275a0cd9a5fc68fcdc5d34",
     "kind": "content_addressed_artifact_inventory"
   }
 }
