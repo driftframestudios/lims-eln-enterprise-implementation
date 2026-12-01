@@ -146,4 +146,4 @@ readiness probe. The [container entry](../docs/runbooks/local-container-entry.v0
 adds the `workbench` profile, allowlisted contexts, retained external credentials,
 and a confined application service. Native and container services share runtime
 composition, tenant binding, and replay. Optional services have named profiles.
-Enterprise #43 owns complete journey and comparison-export acceptance.
+Enterprise #43 records acceptance of the native and container journey and comparison export.
