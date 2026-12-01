@@ -17,7 +17,7 @@
   },
   "public_inspection": {
     "manifest": "release/public-inspection-manifest.json",
-    "manifest_digest": "sha256:c0877adc8434489ffc1184518d715f746e809fd6e44cf727fbf323e8887e4ae7",
+    "manifest_digest": "sha256:275d62e90e1bbce830f4d86454cd8a2af6e812d105179f2b9bce9af1f00e980d",
     "authority": "repository_owned_inspection_bytes",
     "cross_repository_coordinate_state": "accepted_and_consumer_observed"
   },
@@ -63,9 +63,9 @@
     "qualified_major": 17,
     "migration_head": "007",
     "migration_product": "Flyway Community",
-    "migration_product_version": "13.8.1",
+    "migration_product_version": "13.13.0",
     "migration_release": "database/flyway-release.json",
-    "migration_release_digest": "sha256:264ac36e29ca4329d8dec9452bd2088c4acc8eed15947634da1d246af3efa5fd",
+    "migration_release_digest": "sha256:fa887d64f7ca3ab7b9a6528745b8c0426da0b7d43c9743d30cc4de0bd01d7db4",
     "migration_configuration": "flyway.conf",
     "migration_transaction_policy": "one_transaction_per_migration",
     "tenant_authority": "signed_short_lived_database_verified_context",

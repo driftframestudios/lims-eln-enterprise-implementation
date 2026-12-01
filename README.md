@@ -39,7 +39,7 @@ signed `v0.3.2` subject remains the accepted release baseline while current
 | Branch | Role | Evidence route |
 | --- | --- | --- |
 | `main` | Preserves the observed v0.3.2 release baseline | [`0.3.2 promotion observation`](receipts/promotion-observation-v0.3.2.json) |
-| `develop` | Integrates the post-release workbench, the exact hosted PostgreSQL observation for the Flyway 13.8.1 source coordinate, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
+| `develop` | Integrates the post-release workbench, the exact hosted PostgreSQL observation for the Flyway 13.13.0 source coordinate, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
 
 The [`Coordination Horizon`](COORDINATION-HORIZON.json) identifies additional
 configured-environment qualification and accountable-role acceptance as the
@@ -136,7 +136,7 @@ ledger detail.
 
 ### Inspect delivery, migration, and recovery
 
-- Flyway Community migration ordering, locking, transactions, history,
+- Flyway migration ordering, locking, transactions, history,
   validation, status, target selection, and no-op replay;
 - tenant-bound outbox claim, expired-lease reclaim, and exact confirmation with
   database-principal attribution, rotating UUIDs, monotonic fencing, and
@@ -169,7 +169,7 @@ boundaries.
 gives a reviewer one deterministic inventory for the repository-owned
 post-release source state. The separate `release_subject` retains the
 immutable v0.3.2 tag object and accepted source coordinate. The current
-inventory includes the exact Flyway 13.8.1 source and its separately observed
+inventory includes the exact Flyway 13.13.0 source and its separately observed
 hosted database receipt without recasting that post-release work as part of the
 signed release. It binds every current
 FastAPI and domain source, Flyway V001 through
@@ -239,11 +239,13 @@ worker crash/reclaim, stale-fence rejection, and the durable FastAPI workbench's
 restart, exact replay, changed-content collision, tenant isolation, rollback,
 instrument recovery, and canonical-digest checks.
 
-The [resource cleanup hosted receipt](receipts/hosted-postgresql-resource-cleanup-proof.json)
+The [hosted database receipt](receipts/hosted-postgresql-flyway-13.13.0-proof.json) records clean V007 migration and V003 upgrade using Flyway 13.13.0. Its [plan observations](receipts/postgresql-flyway-13.13.0-plan-observations.json) carry both jobs’ measurements. The [preceding setup-python receipt](receipts/hosted-postgresql-setup-python-7.1.0-proof.json) preserves the 13.11.1 workflow observation.
+
+The earlier [resource cleanup hosted receipt](receipts/hosted-postgresql-resource-cleanup-proof.json)
 records successful PostgreSQL 17.10 and Flyway 13.8.1 clean/upgrade database jobs
 at source `ae213e7c01262431030a2a8d81129bed090f1376`, after the transaction and
 export resource ownership repair. The
-[current plan observations](receipts/postgresql-resource-cleanup-plan-observations.json)
+[resource cleanup plan observations](receipts/postgresql-resource-cleanup-plan-observations.json)
 retain the actual planner and buffer results. The source workflow's Python jobs
 rejected the earlier current-source receipt binding; this successor records the
 successful database jobs, and its admission receives separate complete Python
@@ -428,7 +430,7 @@ offers security-invoker workbench projections. A bounded recording routine
 accepts only quarantined sources and accepted or replayed replacements from the
 same tenant and specimen.
 Flyway
-Community 13.8.1 owns migration discovery, ordering, locking, transactions,
+OSS Edition 13.13.0 owns migration discovery, ordering, locking, transactions,
 history, validation, information, target selection, and replay. Cluster roles
 remain a separate privileged deployment concern. Flyway authenticates as the
 least-privilege `laboratory_migrator` login. Its released `afterConnect.sql`
