@@ -918,12 +918,12 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:2cb989ccb4aebc4ca82a1988dcf86b92b6ca3ef75fc67c1faf499e43cd92c05f",
+      "aggregate_sha256": "sha256:1802716fe352a182574d36665d108ede9d6ddae7426754ccfa4b8b7b4d3d0837",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
-          "sha256": "sha256:7a36fcae0b6c3b59403a65500416a9e3f58745693ad7d2a86ce6ddd73ed04df7",
-          "size_bytes": 2259
+          "sha256": "sha256:2b905944b90b5d8b79b541785670825d0c3f9ff295b63ea975a3803595f373e1",
+          "size_bytes": 2254
         },
         {
           "path": ".agents/skills/configured-environment-evidence-binding/SKILL.md",
@@ -1007,8 +1007,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:daa8c771a024a73ab3e405c9f075da98500b67f68edc6d02c0e488db6343b144",
-          "size_bytes": 21381
+          "sha256": "sha256:db4209d796f4c4f10c16a4a293bcd9a8eb29dcf683863eb46c0baeaa0208a6a2",
+          "size_bytes": 21295
         },
         {
           "path": "SECURITY.md",
@@ -1279,7 +1279,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:72c7ae4ae15654a9136970feac916c6ad908ff74ff1f6c207644762f4a2a6768",
+    "aggregate_sha256": "sha256:4696cd6ff9041ac9c4aa776788b9bec2d95e4641251b3bbea3a209dcad7f7520",
     "kind": "content_addressed_artifact_inventory"
   }
 }

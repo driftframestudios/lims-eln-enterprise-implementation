@@ -105,7 +105,7 @@ configured-environment qualification and accountable-role acceptance as the
 next available route. Work enters that route
 when an accountable receiver selects an approved environment and intended-use
 scope, then binds its time, performer, reviewer, artifacts, limitations, and
-acceptance path. The accepted Comparison return keeps its three measurement
+acceptance path. The accepted Comparison return keeps its measurement
 differences with accountable scientific mapping.
 
 ## Capability map by reader job
@@ -182,7 +182,7 @@ database observations. Each record names the revision and scope it establishes.
 
 Execution and acceptance remain separate dimensions. Local verification
 establishes source behavior with synthetic fixtures. The constellation then
-retains two explicit receipt paths:
+retains distinct receipt paths:
 
 - a selected future reality fully closes configured vendor environments,
   representative migration and restore rehearsals, production security and
@@ -218,7 +218,7 @@ recorded.
 
 ## Collaboration and return routes
 
-The [repository-local skill catalog](.agents/skills/README.md) groups five
+The [repository-local skill catalog](.agents/skills/README.md) groups
 repeatable routes by reader job:
 
 - [`repository-reentry`](.agents/skills/repository-reentry/SKILL.md) recovers
@@ -372,8 +372,7 @@ The architectural starting point is `driftframestudios/prototype-exemplars`
 pull request [#3](https://github.com/driftframestudios/prototype-exemplars/pull/3):
 
 - source head: `8be1e2c2ce239e51dcd5d1e19d1ff52e9d080b72`;
-- merged result: `613f524821a25389748a9cd98d1bb0d303de87cf`;
-- source validation floor: 69 synthetic tests on Python 3.12 and 3.13.
+- merged result: `613f524821a25389748a9cd98d1bb0d303de87cf`.
 
 Runtime code is authored and maintained in this repository. Versioned
 contracts connect it to the constellation's other members, while simulation
