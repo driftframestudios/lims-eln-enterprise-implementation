@@ -2,6 +2,8 @@
 
 This historical overview follows the migration chain through V005. The [current migration guide](database-migrations.md) and Flyway inventory describe the complete released chain through V007 and its verification.
 
+## Migration history through V005
+
 V001 is the historical baseline. V002 adds the
 trusted tenant authority, finite temporal checks, exact measurement primitives,
 custody history and CAS, and immutable outbox semantics. V003 adds
@@ -20,6 +22,8 @@ records append-only quarantine resolutions with exact replacement lineage, and
 offers security-invoker workbench projections. A bounded recording routine
 accepts only quarantined sources and accepted or replayed replacements from the
 same tenant and specimen.
+## Migration identities and authority
+
 At this historical stage, Flyway Community 13.8.1 owned migration discovery, ordering, locking, transactions,
 history, validation, information, target selection, and replay. Cluster roles
 remain a separate privileged deployment concern. Flyway authenticates as the
@@ -32,6 +36,8 @@ selects the configured owner default, while `SET ROLE NONE` returns the session
 to the narrowly privileged migrator identity. The credential can deliberately
 select `laboratory_owner` through its released `SET TRUE` membership; secret
 delivery therefore remains scoped to the migration job.
+## Outbox ownership and tenant protection
+
 Migration 004 transfers outbox tables and trusted routines to the no-login
 `laboratory_outbox_authority`. PostgreSQL ownership transfer is enabled by one
 explicit `ADMIN FALSE, INHERIT FALSE, SET TRUE` membership from that role to

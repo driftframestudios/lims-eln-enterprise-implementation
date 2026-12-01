@@ -17,7 +17,7 @@
   },
   "public_inspection": {
     "manifest": "release/public-inspection-manifest.json",
-    "manifest_digest": "sha256:5c8a663fe7e9f6e772e989bd2b53e332c812c9869dcb4757ce00dd0cc582cea8",
+    "manifest_digest": "sha256:1a256e2ef425170c336bf6589bfd082cbf7bdfce2685e712768147605ea4a8f1",
     "authority": "repository_owned_inspection_bytes",
     "cross_repository_coordinate_state": "accepted_and_consumer_observed"
   },
