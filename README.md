@@ -74,10 +74,11 @@ configuration, isolation, first-download versus repeat execution, and recovery.
 The [owned database restart proof](docs/runbooks/owned-database-restart.v0.1.md)
 creates private disposable clusters to exercise fast shutdown, immediate crash
 recovery, retained state, replay, and pending-transaction rollback.
-The [package handoff](docs/runbooks/program-package-handoff.v0.1.md) records the
-earlier Program 0.4.0 receiving evidence. The [current external contract
-coordinate](release/external-contract-coordinates.json) owns the 0.6.1 binding. This `develop` entry is a candidate for the
-next release; the signed release baseline retains its original scope.
+The [external contract coordinate](release/external-contract-coordinates.json)
+names the Program package this checkout uses. The
+[package handoff](docs/runbooks/program-package-handoff.v0.1.md) explains
+how Enterprise verifies installed source and resource identity, with an
+earlier handoff as its worked example.
 
 The [workbench guide](docs/golden-specimen-workbench.md) describes the API,
 stored-state behavior, and typed observations. The [container entry](docs/runbooks/local-container-entry.v0.1.md)
@@ -89,16 +90,20 @@ The linked entry runbooks carry the current startup and recovery steps.
 
 ## Current state and branch roles
 
-The [`repository role manifest`](release/repository-role.json) declares
-`enterprise_implementation`, repository release `0.3.2`, external release
-`implementation-v0.3.2`, and current state `post_release_development`. The
-signed `v0.3.2` subject remains the accepted release baseline while current
-`develop` source carries later, separately observed work.
+The [repository role](release/repository-role.json) identifies this source as
+`enterprise_implementation`. The signed `v0.3.2` tag identifies
+`implementation-v0.3.2` (repository release `0.3.2`). The role record uses
+`post_release_development` for the source and evidence that follow that release.
 
-| Branch | Role | Evidence route |
-| --- | --- | --- |
-| `main` | Preserves the observed v0.3.2 release baseline | [`0.3.2 promotion observation`](receipts/promotion-observation-v0.3.2.json) |
-| `develop` | Integrates the post-release workbench, the exact hosted PostgreSQL observation for the Flyway 13.13.0 source coordinate, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
+`main` carries accepted source. `develop` integrates changes for review.
+The [inspection manifest](release/public-inspection-manifest.json) binds the
+selected source files by digest.
+
+| Reader job | Start here |
+| --- | --- |
+| Recover the signed implementation baseline | The [promotion observation](receipts/promotion-observation-v0.3.2.json) identifies the accepted tag and the later observation. |
+| Check the database this source expects | The [Flyway release record](database/flyway-release.json) names the migration head, pinned image, and inventory. The [database evidence guide](EVIDENCE-AND-RELEASES.md#configured-database-evidence) identifies the configured runs and their scope. |
+| Review the source proposed for promotion | The [promotion PR](https://github.com/driftframestudios/lims-eln-enterprise-implementation/pull/102) describes the selected cut and its review decisions. |
 
 The [`Coordination Horizon`](COORDINATION-HORIZON.json) identifies additional
 configured-environment qualification and accountable-role acceptance as the
