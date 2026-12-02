@@ -1,5 +1,11 @@
 # Local container entry v0.1
 
+The [V005 Compose receipt](../../receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json)
+and [hosted PostgreSQL receipt](../../receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json)
+preserve the workbench, clean installation, and populated upgrade observations
+from the prior release line. Use the current database coordinates below for
+the V007 candidate.
+
 ## Outcome and ownership
 
 Run the existing PostgreSQL workbench factory in a confined application

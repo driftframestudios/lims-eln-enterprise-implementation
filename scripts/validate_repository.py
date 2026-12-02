@@ -584,6 +584,16 @@ def validate_current_database_observations() -> None:
 
     for path, recorded_digest, retained_artifact_digests in (
         (
+            "receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json",
+            "sha256:e0ef50cdefa60e84726b070e24777da100bff0b302db0bdad3982f7c366043ad",
+            (),
+        ),
+        (
+            "receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json",
+            "sha256:f1c163e4772bcb7e5412bc92dd26e4b1141946be9dae57907861a52da373758e",
+            (),
+        ),
+        (
             "receipts/hosted-postgresql-v007-proof.json",
             HOSTED_V007_RECEIPT_CONTENT_DIGEST,
             (file_digest(ROOT / "receipts/postgresql-v007-plan-observations.json"),),

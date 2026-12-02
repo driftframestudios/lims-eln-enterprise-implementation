@@ -494,7 +494,7 @@
       "responsibility": "Runtime, telemetry, infrastructure, and exclusion configuration that shapes deployment and protected-material handling."
     },
     {
-      "aggregate_sha256": "sha256:93ee6a20467bfcdd8ce1ee775b6473a14643f669ea87c94f248885187952ca7c",
+      "aggregate_sha256": "sha256:562941295dea64504296b2dad1e3d397e5a6bba5794544cd3953385845d24196",
       "artifacts": [
         {
           "path": ".github/workflows/ci.yml",
@@ -573,8 +573,8 @@
         },
         {
           "path": "scripts/validate_repository.py",
-          "sha256": "sha256:52ae90fa78157d99656c8fcfdb1f983dfd3ffdc74c898f0d261c5c1b8010d6ed",
-          "size_bytes": 90781
+          "sha256": "sha256:8abe77d105e7ceeb854361d66e4d53821dca99a5a91bc91c8aba7752a1af23d9",
+          "size_bytes": 91181
         },
         {
           "path": "tests/__init__.py",
@@ -801,7 +801,7 @@
       "responsibility": "Repository validation and tests for tenant isolation, scientific correctness, replay, recovery, and delivery evidence."
     },
     {
-      "aggregate_sha256": "sha256:68e95edcc352a2f32f619f429c06ab8f328dddfd5ead340814daa01b54c99ec5",
+      "aggregate_sha256": "sha256:a399fe33d9230546a7cdc7d6b47f67df15b0407d7c5f3a461e07f4cd5b9b9886",
       "artifacts": [
         {
           "path": "receipts/hosted-postgresql-flyway-13.11.1-proof.json",
@@ -827,6 +827,11 @@
           "path": "receipts/hosted-postgresql-setup-python-7.1.0-proof.json",
           "sha256": "sha256:a7bcadf29b0baf6f61a63a1035326dd665f9584817e7229acc2364a0a35d1d31",
           "size_bytes": 4819
+        },
+        {
+          "path": "receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json",
+          "sha256": "sha256:56190c6dbcdd3c23df083ae6e854e1199c9f30ea03572682e603eb4b1f5338f7",
+          "size_bytes": 3384
         },
         {
           "path": "receipts/hosted-postgresql-v007-proof.json",
@@ -909,6 +914,11 @@
           "size_bytes": 2918
         },
         {
+          "path": "receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json",
+          "sha256": "sha256:ff4731220714fc47321dfdc6a82c6c76b48b582672cae23ab56d697bae3d6da4",
+          "size_bytes": 3650
+        },
+        {
           "path": "receipts/python-3.15.2-flyway-13.13.0-workbench-proof.json",
           "sha256": "sha256:1973c2f20dc5fabb475716275c20210d12a4227d9308e1747193d1faf4102a7f",
           "size_bytes": 3750
@@ -918,7 +928,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:29b64f7fb99a4a6354ac0d4eecfc7f7da7f35c4aad395495a74c1a96a4b575a2",
+      "aggregate_sha256": "sha256:deec1789a65324715be4b477504fda9a8c280ab3d72b00a157c7ccad9a8ec278",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -982,8 +992,8 @@
         },
         {
           "path": "CHANGELOG.md",
-          "sha256": "sha256:e40bd48fe610c3e6e6dc94b41d9de3e3a15870753653c5f4a92e61bbe72358cb",
-          "size_bytes": 12977
+          "sha256": "sha256:8097ddf1e2c29fdfa4c0130317fd4754b1cf4d5041fafb1beb87456b90ef6a0c",
+          "size_bytes": 13432
         },
         {
           "path": "CONTRIBUTING.md",
@@ -1092,8 +1102,8 @@
         },
         {
           "path": "docs/runbooks/local-container-entry.v0.1.md",
-          "sha256": "sha256:8a0b277500bec18ff82dd17b28ac91cd7374dd7cee37510c59fd0861dbc59910",
-          "size_bytes": 14301
+          "sha256": "sha256:d971ac68ee6f8e55899eb67280781c65f5e8523fc3ae597763c6ec50756708dd",
+          "size_bytes": 14672
         },
         {
           "path": "docs/runbooks/local-observation-export.v0.1.md",
@@ -1284,7 +1294,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:96d793633243dc257515a476c10cf035a193fdcd53d3c9694c57930d4a20df82",
+    "aggregate_sha256": "sha256:c2e27a06a7cc991af19e9148fdc6f2f911fb066854ee85b0154a20d29596badc",
     "kind": "content_addressed_artifact_inventory"
   }
 }

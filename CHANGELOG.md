@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add the PostgreSQL lifecycle receiver, durable workbench recovery, and an
+  executable instrument-ingress example covering replay and quarantine.
+- Carry V007 forward with the reviewed application and Flyway image pins.
+  Keep the V005 backport receipts bound to the earlier configured observations.
+- Route readers to workbench setup and migration history, and regenerate the
+  public inspection manifest from the combined README and template source.
+
 ### Collaboration workbench
 
 - Adopt the observed Governance 2.2.0 release across the living control
