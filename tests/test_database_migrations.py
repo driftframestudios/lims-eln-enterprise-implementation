@@ -61,7 +61,7 @@ class DatabaseMigrationTests(unittest.TestCase):
             release["flyway_version"],
         )
         self.assertEqual(release["credentials"], "runtime_environment_only")
-        self.assertEqual(release["migration_head"], "005")
+        self.assertEqual(release["migration_head"], "007")
         self.assertEqual(release["authenticated_login"], "laboratory_migrator")
         self.assertEqual(release["migration_role"], "laboratory_owner")
 
@@ -93,6 +93,8 @@ class DatabaseMigrationTests(unittest.TestCase):
                 "sql/V003__trusted_routines_and_outbox_cas.sql",
                 "sql/V004__outbox_attempt_evidence_and_recovery.sql",
                 "sql/V005__golden_specimen_workbench.sql",
+                "sql/V006__bounded_invocation_release.sql",
+                "sql/V007__pending_outbox_specimen_index.sql",
             ],
         )
         for artifact in inventory["artifacts"]:
@@ -114,16 +116,84 @@ class DatabaseMigrationTests(unittest.TestCase):
         repository_role = json.loads(
             (ROOT / "release" / "repository-role.json").read_text(encoding="utf-8")
         )
-        coordinate = repository_role["database_hosted_evidence"]
-        receipt = json.loads((ROOT / coordinate["receipt_path"]).read_text(encoding="utf-8"))
-        bindings = receipt["version_bindings"]
-        self.assertEqual(bindings["flyway"], release["flyway_version"])
-        self.assertEqual(bindings["flyway_image"], release["container_image"])
-        self.assertEqual(bindings["database_migration_head"], release["migration_head"])
-        self.assertIn(
-            "sha256:" + hashlib.sha256(RELEASE_PATH.read_bytes()).hexdigest(),
-            receipt["artifact_digests"],
+        receipt = json.loads(
+            (ROOT / "receipts" / "hosted-postgresql-proof.json").read_text(
+                encoding="utf-8"
+            )
         )
+        bindings = receipt["version_bindings"]
+        coordinate = repository_role["database_hosted_evidence"]
+        self.assertEqual(
+            set(coordinate),
+            {"receipt_path", "coordinate_state", "promotion_signal"},
+        )
+        self.assertEqual(
+            coordinate["receipt_path"], "receipts/hosted-postgresql-flyway-13.13.0-proof.json"
+        )
+        self.assertEqual(coordinate["promotion_signal"], "implementation-validation")
+        self.assertEqual(
+            coordinate["coordinate_state"],
+            "flyway_13_13_0_database_artifacts_observed",
+        )
+        self.assertEqual(
+            receipt["release_claim_id"],
+            "RELEASE-CLAIM-IMPLEMENTATION-0.3.2",
+        )
+        self.assertEqual(bindings["repository"], "0.3.2")
+        self.assertEqual(
+            bindings["repository_commit"],
+            "2d12b111edb86f1f16f02338933a827b767a687f",
+        )
+        self.assertEqual(
+            bindings["workflow_run"],
+            "https://github.com/driftframestudios/"
+            "lims-eln-enterprise-implementation/actions/runs/37071257377",
+        )
+        current = json.loads((ROOT / coordinate["receipt_path"]).read_bytes())["version_bindings"]
+        self.assertEqual(current["flyway"], release["flyway_version"])
+        self.assertEqual(
+            current["flyway_image"],
+            release["container_image"],
+        )
+        self.assertEqual(receipt["observed_at"], "2026-10-02T22:14:32Z")
+        self.assertEqual(
+            set(receipt["artifact_digests"]),
+            {
+                "sha256:2e993316b59334071e5234cbb3d2c463a96f67e84550202a2df3f49d3c27a283",
+                "sha256:c5ac44d9797df3f328cc4a8bd64f176317398abff564e2cb8f62fb33c123dc2f",
+                "sha256:8bbada0ceaa11f264d2d6ad4c893abd8b4313482da387401fd9b0f1d0106666a",
+            },
+        )
+        self.assertNotIn(
+            "This receipt establishes the preceding Flyway 13.4.0 hosted "
+            "coordinate. The Flyway 13.8.1 successor becomes the current hosted "
+            "coordinate when its named implementation-validation run, commit, "
+            "and artifact bindings are recorded.",
+            receipt["limitations"],
+        )
+        self.assertIn(
+            "The independently signed v0.3.2 release subject retains its existing "
+            "promotion observation; this receipt binds only the named post-release "
+            "development commit.",
+            receipt["limitations"],
+        )
+
+    def test_v001_through_v005_retain_their_observed_bytes(self) -> None:
+        expected = {
+            "sql/V001__laboratory_core.sql":
+                "d0a8a360debb70f5dfdfcb8834ae8558a285e3f852014b91d9c521a2bd9ec7e4",
+            "sql/V002__principal_data_boundaries.sql":
+                "ed9f4f4f342eb133575c1e1920558427ae0044750c61885bee7d89d4ac8afe91",
+            "sql/V003__trusted_routines_and_outbox_cas.sql":
+                "13925ea70a930ef69240de8e0ffe56e5cb4479fb64e48cf41e6051dc8eb66a70",
+            "sql/V004__outbox_attempt_evidence_and_recovery.sql":
+                "2cb392ab1d59ce8db7cf163da221c09e898f65358462819f81ab29b558386b36",
+            "sql/V005__golden_specimen_workbench.sql":
+                "6366a6093992c6fa42770cb5e6706a9109cbbcf2c0828f14bfe8af9288e0ed6e",
+        }
+        for relative, digest in expected.items():
+            with self.subTest(migration=relative):
+                self.assertEqual(hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(), digest)
 
     def test_flyway_safety_controls_are_explicit(self) -> None:
         config = load_properties(CONFIG_PATH)
@@ -173,7 +243,7 @@ class DatabaseMigrationTests(unittest.TestCase):
         migrations = sorted((ROOT / "sql").glob("V*__*.sql"))
         self.assertEqual(
             [MIGRATION_NAME.fullmatch(path.name).group("version") for path in migrations],
-            ["001", "002", "003", "004", "005"],
+            ["001", "002", "003", "004", "005", "006", "007"],
         )
         for migration in migrations:
             sql = migration.read_text(encoding="utf-8")

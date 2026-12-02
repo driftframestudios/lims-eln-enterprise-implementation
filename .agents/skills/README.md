@@ -1,6 +1,6 @@
 # Repository-local skill catalog
 
-These five skills provide repeatable routes for work that crosses current
+These skills provide repeatable routes for work that crosses current
 source, evidence, recovery, or collaboration boundaries in the Enterprise
 Implementation repository. Begin with [`AGENTS.md`](../../AGENTS.md) for the
 repository contract, then choose the smallest route that matches the reader

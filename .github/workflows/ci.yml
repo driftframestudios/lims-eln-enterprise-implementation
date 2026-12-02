@@ -234,10 +234,10 @@ jobs:
           SQL
 
       - name: Prove live tenant, custody, and outbox invariants
-        run: python3 -m unittest tests.test_postgres_integration -v
+        run: python3 -m unittest tests.test_postgres_integration tests.test_durable_invocation_postgres tests.test_pending_outbox_postgres -v
 
   postgres-upgrade:
-    name: PostgreSQL 17 migration 003 through 005 upgrade and replay proof
+    name: PostgreSQL 17 migration 003 through current head upgrade and replay proof
     if: ${{ vars.ENABLE_GITHUB_ACTIONS == 'true' && inputs.confirm_run }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -271,6 +271,8 @@ jobs:
     env:
       PYTHONPATH: src
       LIMS_TEST_POSTGRES_ADMIN_DSN: postgresql://laboratory_bootstrap:synthetic-ci-bootstrap-password@127.0.0.1:5432/laboratory
+      LIMS_TEST_POSTGRES_APP_DSN: postgresql://laboratory_app:synthetic-ci-app-password@127.0.0.1:5432/laboratory
+      LIMS_TEST_POSTGRES_OUTBOX_DSN: postgresql://laboratory_outbox_worker:synthetic-ci-outbox-password@127.0.0.1:5432/laboratory
       LIMS_TEST_POSTGRES_UPGRADE_OUTBOX_DSN: postgresql://laboratory_outbox_worker:synthetic-ci-outbox-password@127.0.0.1:5432/laboratory
       LIMS_TEST_POSTGRES_UPGRADE_RECOVERY_DSN: postgresql://laboratory_outbox_recovery_operator:synthetic-ci-recovery-password@127.0.0.1:5432/laboratory
       LIMS_TEST_TENANT_HMAC_HEX: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -451,9 +453,16 @@ jobs:
           run_flyway validate
           run_flyway info
           run_flyway migrate
+          expected_migrations="$(python3 - <<'PY'
+          import json
+          from pathlib import Path
+          inventory = json.loads(Path('database/flyway-artifact-inventory.json').read_text())
+          print(sum(artifact['kind'] == 'versioned_migration' for artifact in inventory['artifacts']))
+          PY
+          )"
           test "$(psql "$LIMS_TEST_POSTGRES_ADMIN_DSN" --no-psqlrc \
             --tuples-only --no-align --set ON_ERROR_STOP=1 \
-            --command 'select count(*) from public.flyway_schema_history where version is not null and success')" = "5"
+            --command 'select count(*) from public.flyway_schema_history where version is not null and success')" = "$expected_migrations"
           test "$(psql "$LIMS_TEST_POSTGRES_ADMIN_DSN" --no-psqlrc \
             --tuples-only --no-align --set ON_ERROR_STOP=1 \
             --command "select count(*) from public.transactional_outbox where tenant_id = 'SYN-UPGRADE-TENANT' and delivery_state = 'ready' and delivery_attempts = 0 and fencing_token = 0")" = "2"
@@ -494,6 +503,8 @@ jobs:
         run: |
           psql "$LIMS_TEST_POSTGRES_ADMIN_DSN" --no-psqlrc \
             --set ON_ERROR_STOP=1 <<'SQL'
+          alter role laboratory_app
+              password 'synthetic-ci-app-password';
           alter role laboratory_outbox_worker
               password 'synthetic-ci-outbox-password';
           alter role laboratory_outbox_recovery_operator
@@ -512,6 +523,8 @@ jobs:
         run: >-
           python3 -m unittest
           tests.test_postgres_integration.PostgresUpgradeBoundaryIntegrationTests
+          tests.test_durable_invocation_postgres
+          tests.test_pending_outbox_postgres
           -v
 
       - name: Prove clean and upgraded schema convergence

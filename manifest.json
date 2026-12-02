@@ -17,13 +17,13 @@
   },
   "public_inspection": {
     "manifest": "release/public-inspection-manifest.json",
-    "manifest_digest": "sha256:84e9f8604610fda7d792012670d7ebb6b8af620c856df44442125817f2ac3d14",
+    "manifest_digest": "sha256:2c36df1ab00bbc101dfa65b46c68dfdadeaef218df6f78f29bc90a97a43bd30b",
     "authority": "repository_owned_inspection_bytes",
     "cross_repository_coordinate_state": "accepted_and_consumer_observed"
   },
   "external_contracts": {
     "coordinate_manifest": "release/external-contract-coordinates.json",
-    "coordinate_manifest_digest": "sha256:ef3bb27784e75c3ea06ab23e6cdb8dc54f1d8a5a54d34726d060757916725c44",
+    "coordinate_manifest_digest": "sha256:9a784e4fe63636b32daf2e7deaf9f0b44d41db86f1c910166baecc527bdb9840",
     "coordinate_state": "accepted_and_consumer_observed"
   },
   "contract_versions": {
@@ -37,7 +37,7 @@
   },
   "bounded_caller": {
     "binding_manifest": "release/bounded-caller-bindings.json",
-    "binding_digest": "sha256:618cef39aa26b2ff993dabf8566d91c89c1e39ee7eb7626ebd491bfb5d13fb6c",
+    "binding_digest": "sha256:6cdbf53a82197f61f3e13e421da6aa75ec0253e7b1f8d996f97b7893f2250d5e",
     "registered_operations": [
       "specimen.read",
       "specimen.review_flag.set",
@@ -61,11 +61,11 @@
   "database": {
     "engine": "postgresql",
     "qualified_major": 17,
-    "migration_head": "005",
+    "migration_head": "007",
     "migration_product": "Flyway Community",
     "migration_product_version": "13.13.0",
     "migration_release": "database/flyway-release.json",
-    "migration_release_digest": "sha256:98beb88f505fbbdf980cd473b742487a14681a2288a25b014fa4606f3509c05e",
+    "migration_release_digest": "sha256:fa887d64f7ca3ab7b9a6528745b8c0426da0b7d43c9743d30cc4de0bd01d7db4",
     "migration_configuration": "flyway.conf",
     "migration_transaction_policy": "one_transaction_per_migration",
     "tenant_authority": "signed_short_lived_database_verified_context",

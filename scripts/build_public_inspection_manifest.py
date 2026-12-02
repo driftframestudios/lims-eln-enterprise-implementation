@@ -41,7 +41,7 @@ ARTIFACT_GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ),
     (
         "database_evolution",
-        "Flyway V001 through V005, its bounded identity, and deployment-shape database support.",
+        "Flyway V001 through V007, its bounded identity, and deployment-shape database support.",
         (
             "flyway.conf",
             "database/*.json",
@@ -90,7 +90,10 @@ ARTIFACT_GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         (
             "Makefile",
             "scripts/*.py",
+            "requirements-lifecycle.txt",
+            "requirements-examples.txt",
             "tests/*.py",
+            "tests/optional/*.py",
             ".github/workflows/*.yml",
         ),
     ),

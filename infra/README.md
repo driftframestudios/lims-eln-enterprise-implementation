@@ -42,7 +42,7 @@ separate privileged step. A one-shot, digest-pinned Flyway OSS Edition 13.13.0
 container then applies versioned migrations, validates their checksums through
 Flyway history, and exits. A following secret-bound step configures synthetic
 local role passwords and the tenant-verification key. The application proof
-waits for all three stages to complete successfully.
+waits for all stages to complete successfully.
 
 The exact 13.13.0 hosted receipt binds the selected source coordinate to its
 configured PostgreSQL proof. That proof builds the repository migrator image
@@ -131,13 +131,6 @@ from a configured observation that binds those coordinates, representative
 scenarios, artifacts, limitations, review, and accountable intended-use
 acceptance.
 
-## Return
-
-Return to the [root orientation](../README.md) for current branch and release
-state, the [migration guide](../docs/database-migrations.md) for database
-evolution, or the [AWS runbook](../docs/runbooks/aws-runtime-configuration-and-secret-rotation.md)
-for configuration and secret-rotation operations.
-
 ## Native workbench receiver
 
 The [local entry runbook](../docs/runbooks/local-workbench-entry.v0.1.md) uses
@@ -146,4 +139,11 @@ readiness probe. The [container entry](../docs/runbooks/local-container-entry.v0
 adds the `workbench` profile, allowlisted contexts, retained external credentials,
 and a confined application service. Native and container services share runtime
 composition, tenant binding, and replay. Optional services have named profiles.
-Enterprise #43 owns complete journey and comparison-export acceptance.
+Enterprise #43 records acceptance of the native and container journey and comparison export.
+
+## Return
+
+Return to the [root orientation](../README.md) for current branch and release
+state, the [migration guide](../docs/database-migrations.md) for database
+evolution, or the [AWS runbook](../docs/runbooks/aws-runtime-configuration-and-secret-rotation.md)
+for configuration and secret-rotation operations.

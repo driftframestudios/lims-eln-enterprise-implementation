@@ -1,6 +1,10 @@
 # Local container entry v0.1
 
-The [V005 Compose receipt](../../receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json) records the observed Python 3.15.2 workbench, Flyway 13.13.0 migration and Golden Specimen replay. The [hosted PostgreSQL receipt](../../receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json) covers the clean installation and the populated V003 upgrade.
+The [V005 Compose receipt](../../receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json)
+and [hosted PostgreSQL receipt](../../receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json)
+preserve the workbench, clean installation, and populated upgrade observations
+from the prior release line. Use the current database coordinates below for
+the V007 candidate.
 
 ## Outcome and ownership
 
@@ -18,10 +22,12 @@ credential files and its ordinary database role.
 
 ## Prepare exact artifacts and retained state
 
-Use Python 3.12, uv, Docker with Compose, and a local Program checkout containing
+Use Python 3.12 on the host, uv, Docker with Compose, and a local Program checkout containing
 the exact commit declared in `pyproject.toml`. Host Git credentials stay with
 their credential owner. Initial packages/images require network access;
 retained images and synchronized artifacts supply repeat execution.
+
+The [combined runtime receipt](../../receipts/python-3.15.2-flyway-13.13.0-workbench-proof.json) records Flyway 13.13.0 applying and replaying migrations on PostgreSQL 17.10 and the Python 3.15.2 ARM64 workbench releasing and replaying a Golden Specimen. The [native restart receipt](../../receipts/owned-postgresql17-python-image-lock-proof.json) records recovery with the same dependency lock.
 
 Commit reviewed Enterprise source before building. The preparer archives exact
 Git commits, builds the two packages, exports hash-locked dependencies, and

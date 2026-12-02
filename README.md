@@ -28,27 +28,6 @@ Insurance and administrative contracts are available through the accepted
 Program package. [Explore the example and service boundaries](docs/README.md#explore-administrative-and-insurance-context)
 before choosing the adapter or classification implementation work.
 
-## Current state and branch roles
-
-The [`repository role manifest`](release/repository-role.json) declares
-`enterprise_implementation`, repository release `0.3.2`, external release
-`implementation-v0.3.2`, and current state `post_release_development`. The
-signed `v0.3.2` subject remains the accepted release baseline while current
-`develop` source carries later, separately observed work.
-
-| Branch | Role | Evidence route |
-| --- | --- | --- |
-| `main` | Preserves the signed v0.3.2 baseline and verifies the V005 runtime on Python 3.15.2 and Flyway 13.13.0 | [`0.3.2 promotion observation`](receipts/promotion-observation-v0.3.2.json) |
-| `develop` | Integrates the post-release workbench, Governance 2.2.0 orientation, and Comparison 0.3.2 return | [`repository role manifest`](release/repository-role.json) and [`public-inspection manifest`](release/public-inspection-manifest.json) |
-
-The [`Coordination Horizon`](COORDINATION-HORIZON.json) identifies additional
-configured-environment qualification and accountable-role acceptance as the
-next available route. Work enters that route
-when an accountable receiver selects an approved environment and intended-use
-scope, then binds its time, performer, reviewer, artifacts, limitations, and
-acceptance path. The accepted Comparison return keeps its three measurement
-differences with accountable scientific mapping.
-
 ## Choose your route
 
 | Reader job | Start here | What the route provides |
@@ -92,9 +71,14 @@ the selected dependency and ordinary database identity.
 
 The [local entry runbook](docs/runbooks/local-workbench-entry.v0.1.md) supplies
 configuration, isolation, first-download versus repeat execution, and recovery.
-The [package handoff](docs/runbooks/program-package-handoff.v0.1.md) owns exact
-Program 0.4.0 receiving evidence. This `develop` entry is a candidate for the
-next release; the signed release baseline retains its original scope.
+The [owned database restart proof](docs/runbooks/owned-database-restart.v0.1.md)
+creates private disposable clusters to exercise fast shutdown, immediate crash
+recovery, retained state, replay, and pending-transaction rollback.
+The [external contract coordinate](release/external-contract-coordinates.json)
+names the Program package this checkout uses. The
+[package handoff](docs/runbooks/program-package-handoff.v0.1.md) explains
+how Enterprise verifies installed source and resource identity, with an
+earlier handoff as its worked example.
 
 The [workbench guide](docs/golden-specimen-workbench.md) describes the API,
 stored-state behavior, and typed observations. The [container entry](docs/runbooks/local-container-entry.v0.1.md)
@@ -103,6 +87,31 @@ application image. The [local observation export](docs/runbooks/local-observatio
 preserves typed comparison inputs in protected storage. The native and container
 journey has completed acceptance under [Enterprise #43](https://github.com/driftframestudios/lims-eln-enterprise-implementation/issues/43).
 The linked entry runbooks carry the current startup and recovery steps.
+
+## Current state and branch roles
+
+The [repository role](release/repository-role.json) identifies this source as
+`enterprise_implementation`. The signed `v0.3.2` tag identifies
+`implementation-v0.3.2` (repository release `0.3.2`). The role record uses
+`post_release_development` for the source and evidence that follow that release.
+
+`main` carries accepted source. `develop` integrates changes for review.
+The [inspection manifest](release/public-inspection-manifest.json) binds the
+selected source files by digest.
+
+| Reader job | Start here |
+| --- | --- |
+| Recover the signed implementation baseline | The [promotion observation](receipts/promotion-observation-v0.3.2.json) identifies the accepted tag and the later observation. |
+| Check the database this source expects | The [Flyway release record](database/flyway-release.json) names the migration head, pinned image, and inventory. The [database evidence guide](EVIDENCE-AND-RELEASES.md#configured-database-evidence) identifies the configured runs and their scope. |
+| Review the source proposed for promotion | The [promotion PR](https://github.com/driftframestudios/lims-eln-enterprise-implementation/pull/102) describes the selected cut and its review decisions. |
+
+The [`Coordination Horizon`](COORDINATION-HORIZON.json) identifies additional
+configured-environment qualification and accountable-role acceptance as the
+next available route. Work enters that route
+when an accountable receiver selects an approved environment and intended-use
+scope, then binds its time, performer, reviewer, artifacts, limitations, and
+acceptance path. The accepted Comparison return keeps its measurement
+differences with accountable scientific mapping.
 
 ## Capability map by reader job
 
@@ -133,7 +142,7 @@ ledger detail.
 
 ### Inspect delivery, migration, and recovery
 
-- Flyway Community migration ordering, locking, transactions, history,
+- Flyway migration ordering, locking, transactions, history,
   validation, status, target selection, and no-op replay;
 - tenant-bound outbox claim, expired-lease reclaim, and exact confirmation with
   database-principal attribution, rotating UUIDs, monotonic fencing, and
@@ -162,78 +171,9 @@ boundaries.
 
 ## Evidence, release, and current inventory
 
-[`release/public-inspection-manifest.json`](release/public-inspection-manifest.json)
-gives a reviewer one deterministic inventory for the repository-owned
-post-release source state. The separate `release_subject` retains the
-immutable v0.3.2 tag object and accepted source coordinate. The current
-inventory includes the exact Flyway 13.13.0 source and its separately observed
-hosted database receipt without recasting that post-release work as part of the
-signed release. It binds every current
-FastAPI and domain source, Flyway V001 through
-V005, local contract and synthetic input, operational configuration, behavior
-proof, evidence record, and public orientation file by path, byte length,
-SHA-256 digest, group digest, and one aggregate content identity. The signed
-annotated tag `v0.3.1` identifies the prior accepted source release. Its later
-[`promotion receipt`](receipts/promotion-receipt.json) records the tag object,
-accepted commit and tree, tagged archive SHA-256, hosted checks, merge and tag
-signature results, and where human approval was recorded alongside GitHub's
-review state. The distinct
-[`0.3.2 candidate receipt`](receipts/promotion-candidate.json) preserves the
-bytes and external coordinates that entered review. The later
-[`0.3.2 observation`](receipts/promotion-observation-v0.3.2.json) records the
-accepted tag object, commit, tree, archive SHA-256, hosted validation, signature
-results, and review route. Verify the checked-in inventory directly:
-
-```sh
-python3 scripts/build_public_inspection_manifest.py --check
-```
-
-[`release/external-contract-coordinates.json`](release/external-contract-coordinates.json)
-binds the accepted Program package commit and scoped source digest together
-with the accepted Governance 2.2.0 tag object, commit, tree, and archive digest.
-It also binds the accepted Simulation and Comparative annotated tags that
-reproduce the canonical selected-future closure digest.
-The Comparative 0.3.1 coordinate remains the historical input that helped
-select that future. A separate `comparison_return` records what the later
-Comparison 0.3.2 run found: 10 agreements, four explainable variations, and
-three measurement differences across 17 Golden Specimen paths. The analyte,
-value, and unit differences now belong to accountable scientific mapping; the
-comparison itself leaves their equivalence open. Its signed release, accepted
-observation record, Golden report, and deterministic Pages projection retain
-separate coordinates so each claim can be reproduced at the source that
-establishes it.
-The Program consumer observation uses a clean Python 3.12 environment, reads
-the installed distribution's PEP 610 record, and exercises the released
-catalog, scenario, example observations, four administrative resources, and nine
-schemas. The [Program package handoff](docs/runbooks/program-package-handoff.v0.1.md)
-provides the isolated receiving route and its recovery boundary. Reproduce that receiving
-proof from adjacent accepted checkouts after installing the `contracts` extra:
-
-```sh
-python3 scripts/validate_received_contracts.py \
-  --require-installed-program \
-  --program-source ../lims-eln-program-specification \
-  --governance-source ../site-reading-governance \
-  --simulation-source ../lims-eln-simulated-final-state \
-  --comparison-source ../lims-eln-comparative-evidence
-```
-
-The ordinary hosted pull-request proof remains self-contained and
-credential-free. Configured-environment receipts retain their own system, time,
-performer, reviewer, artifact, assurance, and limitation fields. Exact local
-bytes, cross-repository acceptance, and environment evidence therefore remain
-independently inspectable facts.
-
-The ordinary local proof runs configured-database tests when their explicit
-synthetic DSNs and verification key are present. CI also provisions PostgreSQL
-17, provisions cluster roles separately, applies the Flyway chain, validates
-and inspects history, targets V003, proves transactional V004 rejection, applies
-V004 and V005, replays the head, compares clean and upgraded schemas, and exercises unsigned and
-tampered tenant contexts, temporary-relation shadowing, custody CAS/replay,
-measurement lineage, tenant-scoped outbox identity, immutable outbox content,
-worker crash/reclaim, stale-fence rejection, and the durable FastAPI workbench's
-restart, exact replay, changed-content collision, tenant isolation, rollback,
-instrument recovery, and canonical-digest checks.
+The [evidence and release guide](EVIDENCE-AND-RELEASES.md) links the signed
+release, current inspection inventory, received contracts, and configured
+database observations. Each record names the revision and scope it establishes.
 
 ## Evidence and authority
 
@@ -247,7 +187,7 @@ instrument recovery, and canonical-digest checks.
 
 Execution and acceptance remain separate dimensions. Local verification
 establishes source behavior with synthetic fixtures. The constellation then
-retains two explicit receipt paths:
+retains distinct receipt paths:
 
 - a selected future reality fully closes configured vendor environments,
   representative migration and restore rehearsals, production security and
@@ -283,7 +223,7 @@ recorded.
 
 ## Collaboration and return routes
 
-The [repository-local skill catalog](.agents/skills/README.md) groups five
+The [repository-local skill catalog](.agents/skills/README.md) groups
 repeatable routes by reader job:
 
 - [`repository-reentry`](.agents/skills/repository-reentry/SKILL.md) recovers
@@ -313,118 +253,12 @@ can make the next decision.
 
 ## Bounded caller
 
-AI, workflow, service, and human callers enter through the same service-owned
-operation boundary. A call carries a task-scoped caller grant, accountable
-actor, tenant, named operation, exact resources, typed payload, request time,
-and—when the effect requires it—an independent approval bound to the exact
-call identity, caller, actor, tenant, immutable operation contract, resource
-set, effect class, payload digest, and service-evaluated time window.
-
-The reference registry exposes:
-
-| Operation | Implementation effect | Governance effect |
-|---|---|---|
-| `specimen.read` | `read` | `read` |
-| `specimen.review_flag.set` | `idempotent_narrow_write` | `narrow_write` |
-| `specimen.quarantine.bulk` | `approval_gated_broad_write` | `broad_write` |
-| `specimen.golden_journey.execute` | `idempotent_narrow_write` | `narrow_write` |
-| `specimen.golden_journey.recover_instrument` | `idempotent_narrow_write` | `narrow_write` |
-
-The invocation ledger reserves a tenant and call identity before execution,
-replays an exact completed call, surfaces in-progress work, and routes
-changed-content collisions to recovery. The receipt store records decisions,
-effects, contract and invocation digests, grants, budget windows, approvals,
-result digests, request times, and record times independently from caller
-memory. Grants, approvals, budgets, resource scopes, payloads, and serialized
-outcomes become immutable construction snapshots, keeping authority and retries
-stable when caller-owned objects change.
-
-`InMemoryInvocationLedger` is the deterministic conformance model. A production
-`DbApiInvocationLedger` implements the PostgreSQL binding with tenant-scoped
-insertion, exact-content collision checks, leases, fencing-token compare-and-set
-transitions, completed-outcome replay, and an owned `recovery_required` state.
-Expired leases and ambiguous write exceptions enter reconciliation; they do not
-become automatic write retries.
-
-The production transaction contract calls for reservation, tenant-scoped
-effects, outcome, receipt publication, and an outbox in one service-owned
-transaction. `InMemoryAtomicExecutor` proves rollback behavior for lifecycle
-plus idempotency and custody plus outbox. `record_custody_transfer` supplies the
-durable custody CAS, append-only event, exact replay, and outbox transaction.
-`PostgresWorkbenchService` now composes the bounded Golden Specimen aggregate,
-events, idempotency state, custody, instrument facts, vendor projection,
-receipt, and outbox records on one connection. Its configured synthetic proof
-observes late-failure rollback and a clean retry, then reconstructs the response
-from canonical stored state after restart. Separate-transaction or external-
-write uncertainty remains in `recovery_required` and receives reconciliation
-ownership.
-External vendor effects use a stable request identity, qualified SDK and API
-bands, response-identity checks, and authoritative readback for timeouts,
-cleanup ambiguity, or unexpected confirmation. Driver and SDK bands accept
-complete released `major.minor.patch` coordinates. Deployment qualification
-binds these integration boundaries to the service-owned transaction and
-recovery policy.
-
-The credential-free LabKey JSON API exemplar adds tenant-scoped selection,
-identity and revision confirmation, bounded read retry, and rate-limit
-boundaries with cursor pagination. Its transport receives runtime credentials
-from the narrow consumer boundary. A configured LabKey environment remains
-responsible for qualifying container paths, schemas, permissions, API behavior,
-and version coordinates against the [documented LabKey APIs](https://www.labkey.org/Documentation/wiki-page.view?name=viewApis).
-
-The released source coordinates and digests live in
-[`release/bounded-caller-bindings.json`](release/bounded-caller-bindings.json).
+The [bounded-caller guide](docs/BOUNDED-CALLER.md) explains service-owned
+authorization, replay, durable execution, and recovery.
 
 ## Database evolution
 
-V001 is the historical baseline. V002 adds the
-trusted tenant authority, finite temporal checks, exact measurement primitives,
-custody history and CAS, and immutable outbox semantics. V003 adds
-schema-qualified privileged execution and function-governed outbox lease CAS.
-V004 preserves V003, replaces calendar-relative caller input
-with 1 through 900 integer seconds, restricts initial-state authority, completes
-the transition matrix, and adds immutable attempt, outcome, acknowledgement, and
-recovery-release evidence. It also binds stored measurement scale, complete
-inbox lineage, and complete custody-event coordinates. Its provenance gate
-accepts initial ready rows with zero attempts and routes historical attempt or
-terminal state to explicit disposition before upgrade. V004 locks the affected
-relations before preflight and gives lock acquisition a 30-second budget;
-contention produces a transactional rollback for a scheduled retry. Flyway
-V005 retains those canonical records, binds every inbox fact to its specimen,
-records append-only quarantine resolutions with exact replacement lineage, and
-offers security-invoker workbench projections. A bounded recording routine
-accepts only quarantined sources and accepted or replayed replacements from the
-same tenant and specimen.
-Flyway
-OSS Edition 13.13.0 owns migration discovery, ordering, locking, transactions,
-history, validation, information, target selection, and replay. Cluster roles
-remain a separate privileged deployment concern. Flyway authenticates as the
-least-privilege `laboratory_migrator` login. Its released `afterConnect.sql`
-callback verifies the authenticated session identity, effective owner identity,
-and database-scoped startup setting. Privileged provisioning configures each
-new target-database session to start as the no-login `laboratory_owner` role.
-The owner holds target database and schema creation authority; `RESET ROLE`
-selects the configured owner default, while `SET ROLE NONE` returns the session
-to the narrowly privileged migrator identity. The credential can deliberately
-select `laboratory_owner` through its released `SET TRUE` membership; secret
-delivery therefore remains scoped to the migration job.
-Migration 004 transfers outbox tables and trusted routines to the no-login
-`laboratory_outbox_authority`. PostgreSQL ownership transfer is enabled by one
-explicit `ADMIN FALSE, INHERIT FALSE, SET TRUE` membership from that role to
-`laboratory_owner`; the owner can select the role for transfer while routine
-sessions receive zero inherited outbox authority. V004 supplies and withdraws
-the new owner's schema-creation capability inside the migration transaction.
-Release inventory and hosted catalog proofs bind the edge, the resulting object
-owners, and the absence of that creation capability at head.
-Forced row-level security remains active during migration. A dedicated policy
-permits cross-tenant evolution only when a security-invoker verifier observes
-the complete catalog-backed migrator/owner coordinate. The ordinary tenant
-predicate becomes SQL `NULL` for that coordinate alone; runtime and trusted
-routine paths continue through signed tenant assertions.
-
-See the [migration and upgrade posture](docs/database-migrations.md) and the
-[data primitive corrective ledger](docs/data-primitive-corrective-ledger.md)
-for adoption, probability framing, remaining gaps, and evidence gates.
+Flyway manages the versioned PostgreSQL migrations. The [migration and upgrade guide](docs/database-migrations.md) describes the current release, roles, and verification. The [evolution history](docs/database-evolution.md) explains earlier migration decisions and their evidence.
 
 ## Governance orientation
 
@@ -477,8 +311,7 @@ The architectural starting point is `driftframestudios/prototype-exemplars`
 pull request [#3](https://github.com/driftframestudios/prototype-exemplars/pull/3):
 
 - source head: `8be1e2c2ce239e51dcd5d1e19d1ff52e9d080b72`;
-- merged result: `613f524821a25389748a9cd98d1bb0d303de87cf`;
-- source validation floor: 69 synthetic tests on Python 3.12 and 3.13.
+- merged result: `613f524821a25389748a9cd98d1bb0d303de87cf`.
 
 Runtime code is authored and maintained in this repository. Versioned
 contracts connect it to the constellation's other members, while simulation

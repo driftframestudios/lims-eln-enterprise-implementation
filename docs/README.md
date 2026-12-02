@@ -33,6 +33,7 @@ owns health checks, grants, replay, configuration, and recovery.
 | --- | --- | --- |
 | Explore the interface and a first example | Process-local command above | Fresh in-memory state for each process |
 | Retain state across restarts | [PostgreSQL native entry](runbooks/local-workbench-entry.v0.1.md) | Explicit database roles, migrations, configuration, and readiness |
+| Distinguish an instrument replay from a collision | [Run the instrument message example](golden-specimen-workbench.md#try-instrument-message-replay) | One synthetic measurement, its original bytes, and the retained decision |
 | Reproduce the container journey | [Container entry](runbooks/local-container-entry.v0.1.md) | Prepared external secret files, a named Compose project, retained data, and recovery steps |
 | Inspect a completed run elsewhere | [Observation export](runbooks/local-observation-export.v0.1.md) | A selected run and its exported observation for a receiving comparison |
 | Compare implementation and selected-future behavior | [Comparative Evidence](https://github.com/driftframestudios/lims-eln-comparative-evidence) | Matching JSON/HTML reports with explicit input and evidence standing |
@@ -72,11 +73,18 @@ Source review, configured execution, release acceptance, and public publication
 each retain their own decision. Choose the smallest existing check that covers
 the changed behavior and carry its result to the receiving PR.
 
-Return to the [Enterprise overview](../README.md) or the
-[constellation starting guide](https://github.com/driftframestudios/lims-eln-program-specification/blob/main/docs/README.md).
-
 ## Offline insurance and administrative study
 
 [Run the offline administrative journey](offline-administrative-journey.md) to
 inspect exact catalog lookup, reviewed policy inputs, paired output comparisons,
 and complete local replay using the packaged synthetic examples.
+
+## Read the active application capabilities
+
+The [capability guide](WORKBENCH_CAPABILITIES.md) explains the workbench's
+adapter, state lifetime, expected package, and implemented operation routes.
+The authored runtime label and `/api/workbench/capabilities` use the same
+projection; `/health/ready` remains the dependency observation.
+
+Return to the [Enterprise overview](../README.md) or the
+[constellation starting guide](https://github.com/driftframestudios/lims-eln-program-specification/blob/main/docs/README.md).

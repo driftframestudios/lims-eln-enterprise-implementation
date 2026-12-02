@@ -1,4 +1,4 @@
-# PostgreSQL evolution with Flyway Community
+# PostgreSQL evolution with Flyway
 
 ## Ownership boundary
 
@@ -7,10 +7,12 @@ boundaries, applied history, checksum validation, status, and replay behavior.
 `database/flyway-release.json` pins the exact open-source Alpine image by version
 and multi-architecture digest. `database/flyway-artifact-inventory.json` binds
 the configuration, callback, cluster-role prerequisite, and every
-V001-through-V005 migration by individual SHA-256 plus an ordered aggregate
+V001-through-V007 migration by individual SHA-256 plus an ordered aggregate
 SHA-256. The release manifest binds both the
 inventory file and aggregate, creating one independently reviewable release
 coordinate while Flyway continues to own applied history and mechanics.
+The release descriptor uses the existing product identifier `Flyway Community`. Both hosted jobs reported `Flyway OSS Edition 13.13.0`.
+
 The exact 13.13.0 hosted receipt binds the selected source coordinate to its
 configured PostgreSQL proof. That proof builds the repository migrator image
 and exercises its shell, secret-reading entrypoint, Flyway CLI, JRE, JDBC
@@ -145,15 +147,15 @@ post-migration configuration stage.
 
 ## Fresh and successor paths
 
-The clean path provisions cluster roles, applies V001 through V005, validates,
+The clean path provisions cluster roles, applies V001 through V007, validates,
 inspects, and replays. The successor path provisions the same roles, runs
 `migrate -target=003`, seeds representative pre-V004 rows, and then runs the
-head migration. The head step applies V004 and V005 in order.
+head migration. The head step applies V004 through V007 in order.
 
 V004 deliberately rejects historical outbox terminal state that lacks the new
 attempt and outcome ledgers. The rejection leaves Flyway history at V003 and
 retains the historical row for an explicit export, attestation, conversion, or
-disposition. After that disposition, Flyway applies V004 and V005 and a replay
+disposition. After that disposition, Flyway applies V004 through V007 and a replay
 reports zero pending work. A second clean database reaches the same schema; schema-only
 comparison proves clean-versus-upgrade convergence.
 
@@ -247,3 +249,41 @@ A database promotion receipt binds:
   risk; and
 - separate accountable Engineering, Security, Operations, Scientific, Quality,
   and Regulatory decisions.
+
+## Ordinary-role invocation release at V006
+
+The general DB-API invocation adapter uses schema-qualified canonical ledger and
+receipt relations. V006 adds `public.release_bounded_call_invocation`: the
+application receives execution permission on this narrow routine while direct
+DELETE remains with the table owner. The routine binds the signed tenant,
+invocation digest, current lease token, fencing token, in-progress state and
+server-observed expiry before releasing one pre-effect reservation. Completed,
+recovery and stale ownership retain their canonical evidence.
+
+The [V007 hosted receipt](../receipts/hosted-postgresql-v007-proof.json) records
+the successful PostgreSQL 17.10/Flyway 13.8.1 clean and upgrade jobs at exact
+source `83889fa87b740d824e82f5c9ffb0c515e6823148`. Configured ordinary-role tests
+in `tests/test_durable_invocation_postgres.py` cover release, stale ownership,
+completed/recovery retention, canonical replay and temporary relation shadows.
+The retained [V005 receipt](../receipts/hosted-postgresql-proof.json) identifies
+its earlier observation. The separate
+[native recovery receipt](../receipts/owned-postgresql17-recovery-proof.json)
+uses PostgreSQL 17.10 and direct SQL transactions; its seven scenarios establish
+database-process recovery at the same source coordinate.
+
+
+## Pending-outbox lookup at V007
+
+V007 adds `(tenant_id, aggregate_id)` with the exact pending predicate
+`delivery_state <> 'delivered'`. The workbench projection keeps its existing
+ready, leased and recovery-required counts. The outbox authority owns the
+index; grants, row-level security and transition routines retain their roles.
+The transactional build waits at most 30 seconds for its table lock and runs
+for at most five minutes. Schedule this blocking-write migration for a fitting
+maintenance window; a timeout rolls back the index and leaves V006 usable.
+Larger installations can qualify a separately managed concurrent-build route.
+
+The [source-grounded data model](database-model.md) maps the declared keys,
+foreign keys, authority boundaries and query-plan observation. The configured
+clean and upgrade jobs run `tests.test_pending_outbox_postgres`; local owners
+can run the same module with their existing synthetic database identities.

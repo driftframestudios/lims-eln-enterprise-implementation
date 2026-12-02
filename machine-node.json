@@ -21,12 +21,12 @@
     {
       "contract_id": "IMPLEMENTATION-BOUNDED-CALLER-001",
       "version": "0.3.2",
-      "digest": "sha256:618cef39aa26b2ff993dabf8566d91c89c1e39ee7eb7626ebd491bfb5d13fb6c"
+      "digest": "sha256:6cdbf53a82197f61f3e13e421da6aa75ec0253e7b1f8d996f97b7893f2250d5e"
     },
     {
       "contract_id": "IMPLEMENTATION-DATABASE-MIGRATIONS-001",
       "version": "1.0.0",
-      "digest": "sha256:98beb88f505fbbdf980cd473b742487a14681a2288a25b014fa4606f3509c05e"
+      "digest": "sha256:fa887d64f7ca3ab7b9a6528745b8c0426da0b7d43c9743d30cc4de0bd01d7db4"
     },
     {
       "contract_id": "IMPLEMENTATION-OPEN-RECEIPTS-001",
@@ -68,9 +68,9 @@
   },
   "current_development_observation": {
     "scope": "database_artifacts",
-    "coordinate_state": "current_database_artifacts_observed",
+    "coordinate_state": "flyway_13_13_0_database_artifacts_observed",
     "flyway_version": "13.13.0",
-    "receipt": "receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json"
+    "receipt": "receipts/hosted-postgresql-flyway-13.13.0-proof.json"
   },
   "first_receipt_contract_id": "FIRST-RCP-IMPLEMENTATION-001",
   "open_receipts": [

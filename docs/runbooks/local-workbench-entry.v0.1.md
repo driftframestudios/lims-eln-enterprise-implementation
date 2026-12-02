@@ -26,7 +26,8 @@ process lifetime. Its readiness response reports `process_local`.
 
 `uv.lock` owns exact application and test resolutions; `pyproject.toml`
 retains the declared dependency ranges and existing optional profiles.
-The `contracts` extra pins the reviewed Program 0.4.0 commit. Its first
+The `contracts` extra pins the reviewed Program 0.6.1 commit, recorded in the
+[external contract coordinate](../../release/external-contract-coordinates.json). Its first
 installation uses the receiving operator's configured Git access. Dependencies
 and a managed Python may require an initial download. Reusing the synchronized
 environment invokes its installed executable directly and performs no package
@@ -36,12 +37,13 @@ artifacts are already present in the local cache.
 The ordinary contributor route may omit `--no-editable` for live source edits.
 Installed-artifact checks use `--no-editable`; rebuilding after runtime source
 changes keeps the observed artifact explicit. The [package handoff
-runbook](program-package-handoff.v0.1.md) owns exact Program identity and resource
-conformance. A sibling checkout remains an explicit development choice.
+runbook](program-package-handoff.v0.1.md) records the earlier 0.4.0 handoff.
+The [receiving validator](../../scripts/validate_received_contracts.py) checks
+the current installed identity and resource conformance. A sibling checkout remains an explicit development choice.
 
 ## Select durable state
 
-Prepare PostgreSQL 17 through the existing role provisioner, Flyway V001-V005,
+Prepare PostgreSQL 17 through the existing role provisioner, Flyway V001-V007,
 and role-bootstrap sequence. The local profile needs the `SYN-TENANT-A`
 tenant, the ordinary `laboratory_app` login, and a verifier entry whose key
 identifier matches `LIMS_WORKBENCH_TENANT_KEY_ID`. The existing Compose

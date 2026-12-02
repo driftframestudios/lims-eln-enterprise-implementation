@@ -173,16 +173,28 @@ CURRENT_EXTERNAL_COORDINATE_DIGEST = (
     "sha256:ad699b5d7cb6c24e0d86b2dfbae5d3104d03fec8ee08cdd04c33f444376bcde1"
 )
 CURRENT_OBSERVATION_TIME = "2026-09-02T11:23:40Z"
-CURRENT_RECONCILIATION_TIME = "2026-11-30T18:54:12Z"
+CURRENT_RECONCILIATION_TIME = "2026-11-30T18:56:10Z"
 ACCEPTED_PRIOR_HOSTED_COMMIT = "205401a530e984e031bb2c52a1654c6b5f82bc6d"
 HISTORICAL_PRIOR_HOSTED_COMMIT = "ef3320686842a2c7f1ab98c12479c3ed7c5709f5"
 PREDECESSOR_DATABASE_HOSTED_COMMIT = "e15f0a37520b651cf83e856c3b9d67ab9f42cd9b"
-RETAINED_FLYWAY_13_8_HOSTED_COMMIT = "2d12b111edb86f1f16f02338933a827b767a687f"
-CURRENT_DATABASE_HOSTED_COMMIT = "36998f7ea030c7d88ddff030e1efe877b84ba712"
-HOSTED_DATABASE_RECEIPT = "receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json"
-WORKBENCH_RECEIPT = "receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json"
-HOSTED_DATABASE_CONTENT_DIGEST = "sha256:e0ef50cdefa60e84726b070e24777da100bff0b302db0bdad3982f7c366043ad"
-WORKBENCH_CONTENT_DIGEST = "sha256:f1c163e4772bcb7e5412bc92dd26e4b1141946be9dae57907861a52da373758e"
+RETAINED_V005_HOSTED_COMMIT = "2d12b111edb86f1f16f02338933a827b767a687f"
+RETAINED_V007_HOSTED_COMMIT = "83889fa87b740d824e82f5c9ffb0c515e6823148"
+FULL_PROOF_SETUP_PYTHON_HOSTED_COMMIT = "a8e38c4043a0f1255293b1d436a0eb297e955c6c"
+HOSTED_SETUP_PYTHON_RECEIPT_CONTENT_DIGEST = "sha256:32dea20dbebf5147d6710554a7a1e2d86dbf8a75bab6fcf6d50301394023203a"
+FLYWAY_13_13_0_HOSTED_COMMIT = "607f43a28c0551711048691190f2960c2514262c"
+HOSTED_FLYWAY_13_13_0_RECEIPT_DIGEST = "sha256:efb4ec16c81f2eba92b45d0237550d62dc9664d1d1199eba23e17badce70c333"
+COMBINED_3_15_2_IMAGE_RECEIPT_DIGEST = "sha256:af86c91b7910cd85214993916accf0de3313206c0e0c675cc7dbaa27b1c0d4b0"
+FLYWAY_13_11_1_HOSTED_COMMIT = "d7a90a0d67f0e4c311e554e29836a35da50ea0da"
+HOSTED_FLYWAY_RECEIPT_CONTENT_DIGEST = "sha256:33cfb3b335af64d2aa1b602bd52495b173ba03bb112334ea2cabecd310a4aa29"
+RESOURCE_CLEANUP_HOSTED_COMMIT = "ae213e7c01262431030a2a8d81129bed090f1376"
+HOSTED_V007_RECEIPT_CONTENT_DIGEST = "sha256:23478818302eae8eaa27ea2b9608f1a5ec440d719afd649ecaa07f087b8478e4"
+OWNED_PG17_RECEIPT_CONTENT_DIGEST = "sha256:4fec7349b7729238ceeb86c6691fcbbbfa829dd465ec9a90a9197a5769e74e6e"
+HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST = "sha256:b9784aae8e4cd91c99c305d09ee2e0c871bc82b0e97d8c58df75766a1d0144cc"
+OWNED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST = "sha256:d2e6ef5743728488ddc2bdb85619b31d875dc8803ae0a361addb30b6f36a68fc"
+COMBINED_IMAGE_RECEIPT_CONTENT_DIGEST = "sha256:6f2ba5e1d84c3815a85684da4943c7419161b09b4f8037b87f306e5afe0c18b4"
+PYTHON_IMAGE_RECEIPT_CONTENT_DIGEST = "sha256:dd81a12a5aae48081623c3eb940a42a8c2ae14e136e18a87e0f771c619a81150"
+OWNED_IMAGE_LOCK_RECEIPT_CONTENT_DIGEST = "sha256:c6e2954adfbb9637b9d85d194e6f3829ced382dd93d1073304aadf5c0ababe62"
+OWNED_STREAM_OWNERSHIP_RECEIPT_CONTENT_DIGEST = "sha256:938f1fc3d57d5fdebc7d03d4a7603c21fe555622dac68231dffe600e32ac6363"
 EXCLUDED_DIRECTORY_NAMES = {
     ".git",
     ".mypy_cache",
@@ -405,10 +417,16 @@ def classify_hosted_postgresql_receipt_binding(
     repository_version = hosted_bindings.get("repository")
     observed_commit = str(hosted_bindings.get("repository_commit", ""))
     if repository_version == "0.3.2":
-        if observed_commit == CURRENT_DATABASE_HOSTED_COMMIT:
-            return "current_database_artifacts"
-        if observed_commit == RETAINED_FLYWAY_13_8_HOSTED_COMMIT:
-            return "historical_prior"
+        if observed_commit == FLYWAY_13_13_0_HOSTED_COMMIT:
+            return "observed_flyway_13_13_0_artifacts"
+        if observed_commit in {FLYWAY_13_11_1_HOSTED_COMMIT, FULL_PROOF_SETUP_PYTHON_HOSTED_COMMIT}:
+            return "observed_flyway_13_11_1_artifacts"
+        if observed_commit == RESOURCE_CLEANUP_HOSTED_COMMIT:
+            return "observed_resource_cleanup_artifacts"
+        if observed_commit == RETAINED_V007_HOSTED_COMMIT:
+            return "observed_v007_artifacts"
+        if observed_commit == RETAINED_V005_HOSTED_COMMIT:
+            return "observed_v005_artifacts"
         raise AssertionError(
             "current 0.3.2 hosted receipt requires its exact observed commit"
         )
@@ -436,12 +454,100 @@ def validate_hosted_postgresql_coordinate_state(
     """Keep the active database state aligned with its receipt generation."""
 
     expected_states = {
-        "current_database_artifacts": "current_database_artifacts_observed",
+        "observed_flyway_13_13_0_artifacts": "flyway_13_13_0_database_artifacts_observed",
+        "observed_flyway_13_11_1_artifacts": "flyway_13_11_1_database_artifacts_observed",
+        "observed_resource_cleanup_artifacts": "resource_cleanup_database_artifacts_observed",
+        "observed_v007_artifacts": "v007_database_artifacts_observed",
+        "observed_v005_artifacts": "v005_observed_successor_candidate",
         "observed_predecessor": "predecessor_observed_successor_candidate",
     }
     if expected_states.get(binding_kind) != coordinate_state:
         raise AssertionError(
             "hosted PostgreSQL coordinate state requires its matching receipt binding"
+        )
+
+
+def validate_current_hosted_postgresql_receipt_contract(
+    hosted_receipt: dict,
+) -> None:
+    """Preserve the retained V005 hosted receipt identity and evidence set."""
+
+    expected_identity = {
+        "schema_version": "1.1.0",
+        "receipt_id": "RECEIPT-HOSTED-POSTGRESQL-001",
+        "claim_id": "CLAIM-HOSTED-SYNTHETIC-DATABASE-BOUNDARIES",
+        "intended_use_id": "INTENDED-USE-SYNTHETIC-REFERENCE",
+        "release_claim_id": "RELEASE-CLAIM-IMPLEMENTATION-0.3.2",
+        "evidence_mode": "observed",
+        "assurance_stage": "verified",
+        "environment": "github-hosted-synthetic-postgresql",
+        "observed_at": "2026-10-02T22:14:32Z",
+        "performer_id": "GITHUB-ACTIONS-HOSTED-RUNNER",
+        "reviewer_id": "SYN-INDEPENDENT-DATABASE-CONVERGENCE-SUITE",
+    }
+    expected_scenarios = (
+        "SCN-DB-MIGRATION-CHECKSUM-REPLAY",
+        "SCN-DB-MIGRATION-003-TO-004-UPGRADE-REPLAY",
+        "SCN-DB-MIGRATION-004-PROVENANCE-GATE",
+        "SCN-DB-SIGNED-TENANT-BOUNDARY",
+        "SCN-DB-TENANT-CONTEXT-TAMPER-EXPIRY",
+        "SCN-DB-CUSTODY-CAS-AND-ATOMIC-OUTBOX",
+        "SCN-DB-SECURITY-DEFINER-TEMP-SHADOW",
+        "SCN-DB-OUTBOX-CONTENT-IMMUTABILITY",
+        "SCN-DB-OUTBOX-FENCED-CLAIM-RECLAIM-STALE-CONFIRM",
+        "SCN-DB-OUTBOX-LEASE-DURATION-INTEGER-BOUND",
+        "SCN-DB-OUTBOX-MESSAGE-IDENTITY-LIVENESS",
+        "SCN-DB-OUTBOX-TRANSITION-AUTHORITY",
+        "SCN-DB-OUTBOX-ATTEMPT-ACK-RECOVERY-EVIDENCE",
+        "SCN-DB-OUTBOX-TRANSPORT-RECEIPT-UNIQUENESS",
+        "SCN-DB-SCIENTIFIC-QUANTITY-EXACTNESS",
+        "SCN-DB-VERIFICATION-KEY-CONFIDENTIALITY",
+        "SCN-DB-FLYWAY-MIGRATOR-AUTHORITY",
+        "SCN-DB-FLYWAY-ARTIFACT-INVENTORY",
+        "SCN-DB-MIGRATION-CLEAN-UPGRADE-CONVERGENCE",
+        "SCN-DB-MEASUREMENT-COMPLETE-LINEAGE",
+        "SCN-DB-CUSTODY-COMPLETE-EVENT-BINDING",
+        "SCN-DB-WORKBENCH-RESTART-RELOAD",
+        "SCN-DB-WORKBENCH-REPLAY-COLLISION-ISOLATION",
+        "SCN-DB-WORKBENCH-ROLLBACK-RETRY",
+        "SCN-DB-WORKBENCH-INSTRUMENT-RECOVERY",
+        "SCN-DB-WORKBENCH-DECIMAL-SOURCE-SHAPE",
+        "SCN-DB-WORKBENCH-CANONICAL-DIGEST",
+    )
+    expected_artifact_digests = (
+        "sha256:2e993316b59334071e5234cbb3d2c463a96f67e84550202a2df3f49d3c27a283",
+        "sha256:c5ac44d9797df3f328cc4a8bd64f176317398abff564e2cb8f62fb33c123dc2f",
+        "sha256:8bbada0ceaa11f264d2d6ad4c893abd8b4313482da387401fd9b0f1d0106666a",
+    )
+    expected_limitations = (
+        "This receipt establishes the synthetic hosted PostgreSQL 17 migration, "
+        "durable workbench, and upgrade-replay paths for the named commit; "
+        "production authorization remains with accountable environment owners.",
+        "The independently signed v0.3.2 release subject retains its existing "
+        "promotion observation; this receipt binds only the named post-release "
+        "development commit.",
+        "PostgreSQL 18.6 compatibility was observed locally and remains outside "
+        "this hosted coordinate.",
+        "Representative populated migration and restore rehearsal retains its "
+        "independent successor receipt.",
+        "Production security and observability evidence retains its independent "
+        "successor receipt.",
+        "Accountable Scientific, Quality, and Regulatory acceptance retains its "
+        "independent successor receipt.",
+    )
+    if (
+        any(
+            hosted_receipt.get(key) != value
+            for key, value in expected_identity.items()
+        )
+        or tuple(hosted_receipt.get("scenario_ids", ())) != expected_scenarios
+        or tuple(hosted_receipt.get("artifact_digests", ()))
+        != expected_artifact_digests
+        or tuple(hosted_receipt.get("limitations", ())) != expected_limitations
+    ):
+        raise AssertionError(
+            "current hosted PostgreSQL receipt requires its exact identity and "
+            "complete evidence set"
         )
 
 
@@ -472,6 +578,100 @@ def validate_observed_execution_receipt(
     if not set(current_artifact_digests).issubset(receipt["artifact_digests"]):
         raise AssertionError("current artifacts require the receipt's exact observed bindings")
 
+
+def validate_current_database_observations() -> None:
+    """Preserve historical observations and bind the current cleanup successor."""
+
+    for path, recorded_digest, retained_artifact_digests in (
+        (
+            "receipts/hosted-postgresql-v005-flyway-13.13.0-proof.json",
+            "sha256:e0ef50cdefa60e84726b070e24777da100bff0b302db0bdad3982f7c366043ad",
+            (),
+        ),
+        (
+            "receipts/python-3.15.2-flyway-13.13.0-v005-workbench-proof.json",
+            "sha256:f1c163e4772bcb7e5412bc92dd26e4b1141946be9dae57907861a52da373758e",
+            (),
+        ),
+        (
+            "receipts/hosted-postgresql-v007-proof.json",
+            HOSTED_V007_RECEIPT_CONTENT_DIGEST,
+            (file_digest(ROOT / "receipts/postgresql-v007-plan-observations.json"),),
+        ),
+        ("receipts/hosted-postgresql-flyway-13.11.1-proof.json", HOSTED_FLYWAY_RECEIPT_CONTENT_DIGEST,
+         (file_digest(ROOT / "receipts/postgresql-flyway-13.11.1-plan-observations.json"),)),
+        ("receipts/hosted-postgresql-setup-python-7.1.0-proof.json", HOSTED_SETUP_PYTHON_RECEIPT_CONTENT_DIGEST,
+         (file_digest(ROOT / "receipts/postgresql-setup-python-7.1.0-plan-observations.json"),)),
+        ("receipts/python-3.15-flyway-13.11.1-workbench-proof.json", COMBINED_IMAGE_RECEIPT_CONTENT_DIGEST, ()),
+        ("receipts/hosted-postgresql-resource-cleanup-proof.json", HOSTED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST,
+         (file_digest(ROOT / "receipts/postgresql-resource-cleanup-plan-observations.json"),)),
+        ("receipts/owned-postgresql17-recovery-proof.json", OWNED_PG17_RECEIPT_CONTENT_DIGEST, ()),
+        ("receipts/python-3.15-workbench-image-proof.json", PYTHON_IMAGE_RECEIPT_CONTENT_DIGEST, ()),
+        ("receipts/owned-postgresql17-stream-ownership-proof.json", OWNED_STREAM_OWNERSHIP_RECEIPT_CONTENT_DIGEST, ()),
+        ("receipts/owned-postgresql17-resource-cleanup-proof.json", OWNED_RESOURCE_CLEANUP_RECEIPT_CONTENT_DIGEST, ()),
+    ):
+        validate_observed_execution_receipt(
+            json.loads((ROOT / path).read_text(encoding="utf-8")),
+            observed_content_digest=recorded_digest,
+            current_artifact_digests=retained_artifact_digests,
+        )
+
+    hosted = json.loads(
+        (ROOT / "receipts/hosted-postgresql-flyway-13.13.0-proof.json").read_text(encoding="utf-8")
+    )
+    validate_observed_execution_receipt(
+        hosted,
+        observed_content_digest=HOSTED_FLYWAY_13_13_0_RECEIPT_DIGEST,
+        current_artifact_digests=tuple(file_digest(ROOT / path) for path in (
+            "release/bounded-caller-bindings.json",
+            "database/flyway-release.json",
+            "database/flyway-artifact-inventory.json",
+            "receipts/postgresql-flyway-13.13.0-plan-observations.json",
+            "infra/migrator.Dockerfile",
+            ".github/workflows/ci.yml",
+        )),
+    )
+    role = json.loads((ROOT / "release/repository-role.json").read_text(encoding="utf-8"))
+    validate_hosted_postgresql_coordinate_state(
+        binding_kind=classify_hosted_postgresql_receipt_binding(hosted["version_bindings"]),
+        coordinate_state=role["database_hosted_evidence"]["coordinate_state"],
+    )
+
+    image = json.loads((ROOT / "receipts/python-3.15.2-flyway-13.13.0-workbench-proof.json").read_text(encoding="utf-8"))
+    validate_observed_execution_receipt(
+        image, observed_content_digest=COMBINED_3_15_2_IMAGE_RECEIPT_DIGEST,
+        current_artifact_digests=tuple(file_digest(ROOT / path) for path in (
+            "infra/application.Dockerfile", "uv.lock", "scripts/prepare_container_context.py", "infra/docker-compose.yml",
+            "infra/migrator.Dockerfile", "database/flyway-release.json",
+            "infra/run-flyway-with-secret.sh", "infra/secret-files.sh",
+        )),
+    )
+
+    native = json.loads(
+        (ROOT / "receipts/owned-postgresql17-python-image-lock-proof.json").read_text(encoding="utf-8")
+    )
+    # Match the observation harness's path-NUL-content-NUL source coordinate.
+    paths = [ROOT / "scripts/check_database_restart.py", ROOT / "pyproject.toml",
+             ROOT / "uv.lock", *sorted((ROOT / "src").rglob("*.py"))]
+    runtime_digest = sha256()
+    for path in sorted(paths):
+        runtime_digest.update(
+            path.relative_to(ROOT).as_posix().encode("utf-8") + b"\0"
+            + path.read_bytes() + b"\0"
+        )
+    migration_inventory = json.loads(
+        (ROOT / "database/flyway-artifact-inventory.json").read_text(encoding="utf-8")
+    )
+    migration_digests = tuple(
+        file_digest(ROOT / artifact["path"])
+        for artifact in migration_inventory["artifacts"]
+        if artifact["kind"] in {"cluster_role_provisioning", "versioned_migration"}
+    )
+    validate_observed_execution_receipt(
+        native,
+        observed_content_digest=OWNED_IMAGE_LOCK_RECEIPT_CONTENT_DIGEST,
+        current_artifact_digests=("sha256:" + runtime_digest.hexdigest(), *migration_digests),
+    )
 
 
 def validate_promotion_lifecycle(
@@ -773,9 +973,9 @@ def validate_promotion_lifecycle(
     }
     expected_development_observation = {
         "scope": "database_artifacts",
-        "coordinate_state": "current_database_artifacts_observed",
+        "coordinate_state": "flyway_13_13_0_database_artifacts_observed",
         "flyway_version": "13.13.0",
-        "receipt": HOSTED_DATABASE_RECEIPT,
+        "receipt": "receipts/hosted-postgresql-flyway-13.13.0-proof.json",
     }
     if (
         machine.get("lifecycle_state") != "post_release_development"
@@ -1055,6 +1255,8 @@ def validate_manifests() -> None:
         "sql/V003__trusted_routines_and_outbox_cas.sql",
         "sql/V004__outbox_attempt_evidence_and_recovery.sql",
         "sql/V005__golden_specimen_workbench.sql",
+        "sql/V006__bounded_invocation_release.sql",
+        "sql/V007__pending_outbox_specimen_index.sql",
     ]
     if (
         inventory.get("schema_version") != "1.0.0"
@@ -1141,7 +1343,7 @@ def validate_manifests() -> None:
 
     migrations = sorted((ROOT / "sql").glob("V[0-9][0-9][0-9]__*.sql"))
     migration_ids = [path.name[1:4] for path in migrations]
-    if migration_ids != ["001", "002", "003", "004", "005"]:
+    if migration_ids != ["001", "002", "003", "004", "005", "006", "007"]:
         raise AssertionError("Flyway migrations require the released ordered sequence")
     for migration in migrations:
         sql = migration.read_text(encoding="utf-8")
@@ -1252,6 +1454,7 @@ def validate_manifests() -> None:
     if len(source_paths) != len(set(source_paths)):
         raise AssertionError("bounded-caller source bindings require unique paths")
     required_workbench_paths = {
+        "src/lims_eln_implementation/resource_cleanup.py",
         "src/lims_eln_implementation/application.py",
         "src/lims_eln_implementation/workbench/api.py",
         "src/lims_eln_implementation/workbench/postgres.py",
@@ -1308,9 +1511,9 @@ def validate_manifests() -> None:
         set(database_hosted_evidence)
         != {"receipt_path", "coordinate_state", "promotion_signal"}
         or database_hosted_evidence.get("receipt_path")
-        != HOSTED_DATABASE_RECEIPT
+        != "receipts/hosted-postgresql-flyway-13.13.0-proof.json"
         or database_hosted_evidence.get("coordinate_state")
-        != "current_database_artifacts_observed"
+        != "flyway_13_13_0_database_artifacts_observed"
         or database_hosted_evidence.get("promotion_signal")
         != "implementation-validation"
     ):
@@ -1334,9 +1537,9 @@ def validate_manifests() -> None:
         raise AssertionError("release role requires Governance release 2.2.0")
     if (
         release.get("contract_bindings", {}).get("program_contract_package")
-        != "0.5.0"
+        != "0.6.1"
     ):
-        raise AssertionError("release role requires Program contract package 0.5.0")
+        raise AssertionError("release role requires Program contract package 0.6.1")
     if tuple(release["receipt_families"]) != CANONICAL_RECEIPT_FAMILIES:
         raise AssertionError("release role requires canonical receipt-family order")
     if (
@@ -1554,42 +1757,122 @@ def validate_manifests() -> None:
                 "current local verification receipt requires released artifact digests"
             )
 
-    historical_path = ROOT / "receipts/hosted-postgresql-proof.json"
-    if file_digest(historical_path) != "sha256:6833e9072dcbbe6078970391f7df5829a0e70ce6b976e3431970f81bc7af3c52":
-        raise AssertionError("the historical Flyway 13.8.1 receipt requires its recorded bytes")
+    hosted_receipt = json.loads(
+        (ROOT / "receipts" / "hosted-postgresql-proof.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    if set(hosted_receipt) != set(receipt):
+        raise AssertionError("hosted PostgreSQL receipt requires the released receipt shape")
+    if (
+        hosted_receipt.get("evidence_mode") != "observed"
+        or hosted_receipt.get("assurance_stage") != "verified"
+        or hosted_receipt.get("environment")
+        != "github-hosted-synthetic-postgresql"
+    ):
+        raise AssertionError(
+            "hosted PostgreSQL receipt requires observed synthetic verification"
+        )
+    hosted_bindings = hosted_receipt.get("version_bindings", {})
+    binding_kind = classify_hosted_postgresql_receipt_binding(hosted_bindings)
+    flyway_generation_scenarios = {
+        "SCN-DB-FLYWAY-MIGRATOR-AUTHORITY",
+        "SCN-DB-FLYWAY-ARTIFACT-INVENTORY",
+        "SCN-DB-MIGRATION-CLEAN-UPGRADE-CONVERGENCE",
+        "SCN-DB-MEASUREMENT-COMPLETE-LINEAGE",
+        "SCN-DB-CUSTODY-COMPLETE-EVENT-BINDING",
+        "SCN-DB-WORKBENCH-RESTART-RELOAD",
+        "SCN-DB-WORKBENCH-REPLAY-COLLISION-ISOLATION",
+        "SCN-DB-WORKBENCH-ROLLBACK-RETRY",
+        "SCN-DB-WORKBENCH-INSTRUMENT-RECOVERY",
+        "SCN-DB-WORKBENCH-DECIMAL-SOURCE-SHAPE",
+        "SCN-DB-WORKBENCH-CANONICAL-DIGEST",
+    }
+    if binding_kind == "observed_predecessor":
+        predecessor_bindings = {
+            "repository": "0.3.1",
+            "repository_commit": PREDECESSOR_DATABASE_HOSTED_COMMIT,
+            "workflow_run": (
+                "https://github.com/driftframestudios/"
+                "lims-eln-enterprise-implementation/actions/runs/33590735647"
+            ),
+            "python": "3.12.14",
+            "postgresql": "17.10-alpine",
+            "database_migration_head": "005",
+            "tenant_authority": "signed_short_lived_database_verified_context",
+            "flyway": "13.4.0",
+            "flyway_image": (
+                "flyway/flyway:13.4.0-alpine@"
+                "sha256:66c0278f4398dd46b84d4108919a015b6ca03657a3d44ff2b349ad0602ace956"
+            ),
+            "migration_authenticated_login": "laboratory_migrator",
+            "migration_role": "laboratory_owner",
+        }
+        predecessor_digests = {
+            "sha256:8ebb58455b8db070c8f13b871401bcea9bb630af57a94605e61105f5d89ff1ea",
+            "sha256:e5c6daadf3f88df9a83195c7f977dd702c081c796e24e55d67704cfb965cf160",
+            "sha256:8bbada0ceaa11f264d2d6ad4c893abd8b4313482da387401fd9b0f1d0106666a",
+        }
+        successor_pending_limitation = (
+            "This receipt establishes the preceding Flyway 13.4.0 hosted "
+            "coordinate. The Flyway 13.8.1 successor becomes the current hosted "
+            "coordinate when its named implementation-validation run, commit, "
+            "and artifact bindings are recorded."
+        )
+        if (
+            hosted_bindings != predecessor_bindings
+            or set(hosted_receipt["artifact_digests"]) != predecessor_digests
+            or hosted_receipt.get("observed_at") != "2026-09-02T04:27:12Z"
+            or not flyway_generation_scenarios.issubset(
+                hosted_receipt["scenario_ids"]
+            )
+            or successor_pending_limitation not in hosted_receipt["limitations"]
+        ):
+            raise AssertionError(
+                "predecessor hosted PostgreSQL receipt requires its exact Flyway 13.4 bindings"
+            )
+    elif binding_kind == "observed_v005_artifacts":
+        validate_current_hosted_postgresql_receipt_contract(hosted_receipt)
+        current_bindings = {
+            "repository": "0.3.2",
+            "repository_commit": RETAINED_V005_HOSTED_COMMIT,
+            "workflow_run": (
+                "https://github.com/driftframestudios/"
+                "lims-eln-enterprise-implementation/actions/runs/37071257377"
+            ),
+            "python": "3.12.14",
+            "postgresql": "17.10-alpine",
+            "database_migration_head": "005",
+            "tenant_authority": "signed_short_lived_database_verified_context",
+            "flyway": "13.8.1",
+            "flyway_image": (
+                "flyway/flyway:13.8.1-alpine@"
+                "sha256:ca3c8eddac25811f84c9767c56a0610ce23cd4e61f59bb05778a78db42347b39"
+            ),
+            "migration_authenticated_login": "laboratory_migrator",
+            "migration_role": "laboratory_owner",
+        }
+        if hosted_bindings != current_bindings:
+            raise AssertionError(
+                "retained hosted PostgreSQL receipt requires the exact observed "
+                "Flyway 13.8.1 source, run, and artifact bindings"
+            )
+    required_database_scenarios = {
+        "SCN-DB-MIGRATION-003-TO-004-UPGRADE-REPLAY",
+        "SCN-DB-SECURITY-DEFINER-TEMP-SHADOW",
+        "SCN-DB-OUTBOX-FENCED-CLAIM-RECLAIM-STALE-CONFIRM",
+        "SCN-DB-OUTBOX-LEASE-DURATION-INTEGER-BOUND",
+        "SCN-DB-OUTBOX-TRANSITION-AUTHORITY",
+        "SCN-DB-OUTBOX-ATTEMPT-ACK-RECOVERY-EVIDENCE",
+        "SCN-DB-OUTBOX-TRANSPORT-RECEIPT-UNIQUENESS",
+    }
+    if not required_database_scenarios.issubset(hosted_receipt["scenario_ids"]):
+        raise AssertionError(
+            "hosted PostgreSQL receipt requires the privileged-routine and "
+            "fenced-worker scenarios"
+        )
 
-    hosted = json.loads((ROOT / HOSTED_DATABASE_RECEIPT).read_text(encoding="utf-8"))
-    validate_hosted_postgresql_coordinate_state(
-        binding_kind=classify_hosted_postgresql_receipt_binding(hosted["version_bindings"]),
-        coordinate_state=database_hosted_evidence["coordinate_state"],
-    )
-    validate_observed_execution_receipt(
-        hosted,
-        observed_content_digest=HOSTED_DATABASE_CONTENT_DIGEST,
-        current_artifact_digests=tuple(file_digest(ROOT / path) for path in (
-            "release/bounded-caller-bindings.json",
-            "database/flyway-release.json",
-            "database/flyway-artifact-inventory.json",
-            ".github/workflows/ci.yml",
-            "infra/migrator.Dockerfile",
-        )),
-    )
-    workbench = json.loads((ROOT / WORKBENCH_RECEIPT).read_text(encoding="utf-8"))
-    validate_observed_execution_receipt(
-        workbench,
-        observed_content_digest=WORKBENCH_CONTENT_DIGEST,
-        current_artifact_digests=tuple(file_digest(ROOT / path) for path in (
-            "uv.lock",
-            "infra/application.Dockerfile",
-            "scripts/prepare_container_context.py",
-            "infra/docker-compose.yml",
-            "infra/migrator.Dockerfile",
-            "database/flyway-release.json",
-            "infra/run-flyway-with-secret.sh",
-            "infra/secret-files.sh",
-            "database/flyway-artifact-inventory.json",
-        )),
-    )
+    validate_current_database_observations()
 
 
 def validate_synthetic_fixtures() -> None:
