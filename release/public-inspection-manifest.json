@@ -494,7 +494,7 @@
       "responsibility": "Runtime, telemetry, infrastructure, and exclusion configuration that shapes deployment and protected-material handling."
     },
     {
-      "aggregate_sha256": "sha256:562941295dea64504296b2dad1e3d397e5a6bba5794544cd3953385845d24196",
+      "aggregate_sha256": "sha256:588951c66ecb759c2b3e2d875a75d1947888e8eb79014b47ac74ffd8a5510428",
       "artifacts": [
         {
           "path": ".github/workflows/ci.yml",
@@ -513,7 +513,7 @@
         },
         {
           "path": "requirements-examples.txt",
-          "sha256": "sha256:903cc15903799d1b298fd3d419f9cd6c19f7d486ec160385352a64a3218dd980",
+          "sha256": "sha256:e28aaa2adb921553b44a0286cce6ac668c6090f071bdf153ca7ed9f6c354c481",
           "size_bytes": 1140
         },
         {
@@ -928,7 +928,7 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:deec1789a65324715be4b477504fda9a8c280ab3d72b00a157c7ccad9a8ec278",
+      "aggregate_sha256": "sha256:7e7c2c6a8705a7ddb294e85f941f50747ad7d1657370b5ed78b50b7848fad9d5",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
@@ -992,8 +992,8 @@
         },
         {
           "path": "CHANGELOG.md",
-          "sha256": "sha256:8097ddf1e2c29fdfa4c0130317fd4754b1cf4d5041fafb1beb87456b90ef6a0c",
-          "size_bytes": 13432
+          "sha256": "sha256:507c1ac77776afc94d0b3bf2ef7e24f44fd624b70c2f8ee78eaa0bf96199bf05",
+          "size_bytes": 13576
         },
         {
           "path": "CONTRIBUTING.md",
@@ -1294,7 +1294,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:c2e27a06a7cc991af19e9148fdc6f2f911fb066854ee85b0154a20d29596badc",
+    "aggregate_sha256": "sha256:3f580c0813f65cf89e6286bf6cef2ffbc53019146c32c3de519836c7284a37e5",
     "kind": "content_addressed_artifact_inventory"
   }
 }

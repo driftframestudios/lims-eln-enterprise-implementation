@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Update the hash-pinned packaging dependency for executable examples and
+  bind the new requirements bytes in the public inspection manifest.
+
 - Add the PostgreSQL lifecycle receiver, durable workbench recovery, and an
   executable instrument-ingress example covering replay and quarantine.
 - Carry V007 forward with the reviewed application and Flyway image pins.
