@@ -918,12 +918,12 @@
       "responsibility": "Synthetic verification records whose own mode, stage, environment, and limitations define their evidence reach."
     },
     {
-      "aggregate_sha256": "sha256:72f548b51f9154c154cee885bd2b33c9cd6a629654ac92c900e773cd6e0a1517",
+      "aggregate_sha256": "sha256:4a7d1bc1df2f54d9d4607aabe210651d96852b7b82ab0452cdc9b076c2a6119d",
       "artifacts": [
         {
           "path": ".agents/skills/README.md",
-          "sha256": "sha256:7a36fcae0b6c3b59403a65500416a9e3f58745693ad7d2a86ce6ddd73ed04df7",
-          "size_bytes": 2259
+          "sha256": "sha256:2b905944b90b5d8b79b541785670825d0c3f9ff295b63ea975a3803595f373e1",
+          "size_bytes": 2254
         },
         {
           "path": ".agents/skills/configured-environment-evidence-binding/SKILL.md",
@@ -1007,8 +1007,8 @@
         },
         {
           "path": "README.md",
-          "sha256": "sha256:a937819e55da57d9275a97829ad52b4fdebd9a4239771aea3e1a8c3628a13af1",
-          "size_bytes": 30483
+          "sha256": "sha256:d3b2eeed8731e2603e9e7742957817dd83c65df43cd62cd57f60d52122dc1b30",
+          "size_bytes": 17136
         },
         {
           "path": "SECURITY.md",
@@ -1016,8 +1016,13 @@
           "size_bytes": 1404
         },
         {
+          "path": "docs/BOUNDED-CALLER.md",
+          "sha256": "sha256:3b2468a55e1598cab420db8bf8772a56f1dbc2128554f5d28330764c3da31a78",
+          "size_bytes": 4401
+        },
+        {
           "path": "docs/README.md",
-          "sha256": "sha256:483089dedbd9148d09f21fc9f7320dbc4ff272449c0d1ac056f5d3e83a6b0506",
+          "sha256": "sha256:c381a998a03d7e873defe76fad87fac5ff729fa4b792b6ddf533d74883f9d059",
           "size_bytes": 5426
         },
         {
@@ -1041,6 +1046,11 @@
           "size_bytes": 34155
         },
         {
+          "path": "docs/database-evolution.md",
+          "sha256": "sha256:c0ffbb4adabf6d33d38603ccf08cc158e6c3300e067034c57e955571e5eedd1a",
+          "size_bytes": 3822
+        },
+        {
           "path": "docs/database-lifecycle-receiver.md",
           "sha256": "sha256:8947ae7058a67c2adf195e6270c5342834317c4728fad93f1112a558d5a19aff",
           "size_bytes": 5725
@@ -1057,8 +1067,8 @@
         },
         {
           "path": "docs/golden-specimen-workbench.md",
-          "sha256": "sha256:0d786ae2b0170a0f69f86a452d383f68f614e74b647738e30ba63e3a79f1d974",
-          "size_bytes": 9195
+          "sha256": "sha256:9370a6bbd71d759fe4859bc6a7424fca17233b3abecd98393fbda4243bfe9523",
+          "size_bytes": 9306
         },
         {
           "path": "docs/offline-administrative-journey.md",
@@ -1092,8 +1102,8 @@
         },
         {
           "path": "docs/runbooks/local-workbench-entry.v0.1.md",
-          "sha256": "sha256:3baefb2764d297ce7ec053a5575c5881212a12295dbd31bf4e4a83b3a96b11c6",
-          "size_bytes": 12008
+          "sha256": "sha256:69a6b8dcc365dd320bfb91cb5ff8c1dcac7c1834977209d374e0dc0f80681059",
+          "size_bytes": 12223
         },
         {
           "path": "docs/runbooks/migration-cutover-and-restore.md",
@@ -1127,8 +1137,8 @@
         },
         {
           "path": "infra/README.md",
-          "sha256": "sha256:1ac0e6bc191438591d87b3b154d571a0b3ed30be12635bf04ebfb5e24706a3e0",
-          "size_bytes": 7596
+          "sha256": "sha256:193c3329728a9f44372d07712b78d4c55b386152aeb54aba60b857009bc4a8f5",
+          "size_bytes": 7612
         },
         {
           "path": "machine-node.json",
@@ -1274,7 +1284,7 @@
   "repository_release": "0.3.2",
   "schema_version": "1.0.0",
   "source_identity": {
-    "aggregate_sha256": "sha256:782fec1a32608ac0d5b9a86db1fe0f0ea9e310cb4a752227bf3e82e594cf8b17",
+    "aggregate_sha256": "sha256:9dc444c47fed0f543bdb358c8effeace59a7693785c0482887bfd07564d72d0d",
     "kind": "content_addressed_artifact_inventory"
   }
 }

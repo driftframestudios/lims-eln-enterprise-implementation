@@ -37,7 +37,9 @@ uv sync --locked --extra contracts --extra postgres --extra test --no-editable
 
 The dashboard is available at `http://127.0.0.1:8000/workbench`; the OpenAPI
 description is at `http://127.0.0.1:8000/api/docs`. The `contracts` extra
-resolves the exact reviewed Program 0.4.0 commit through configured Git access.
+resolves the exact reviewed Program 0.6.1 commit through configured Git access.
+The [external contract coordinate](../release/external-contract-coordinates.json)
+records the current binding.
 An editable sibling package remains an explicit development choice; installed
 conformance uses the immutable receiving route.
 
@@ -91,7 +93,7 @@ Workbench API calls carry `X-Tenant-ID`. The header and requested tenant form
 one exact identity. Raw instrument content travels as base64 so the service can
 hash the submitted bytes before normalization.
 
-When the reviewed `lims-eln-program-specification` 0.4.0 package is installed,
+When the reviewed `lims-eln-program-specification` 0.6.1 package is installed,
 each successful run validates an exact `GoldenSpecimenObservation` at contract
 revision 1.0.0. The observation names the shared
 `SCN-GOLDEN-SPECIMEN-001` scenario, preserves raw and normalized digests, and

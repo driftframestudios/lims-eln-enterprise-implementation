@@ -73,9 +73,6 @@ Source review, configured execution, release acceptance, and public publication
 each retain their own decision. Choose the smallest existing check that covers
 the changed behavior and carry its result to the receiving PR.
 
-Return to the [Enterprise overview](../README.md) or the
-[constellation starting guide](https://github.com/driftframestudios/lims-eln-program-specification/blob/main/docs/README.md).
-
 ## Offline insurance and administrative study
 
 [Run the offline administrative journey](offline-administrative-journey.md) to
@@ -88,3 +85,6 @@ The [capability guide](WORKBENCH_CAPABILITIES.md) explains the workbench's
 adapter, state lifetime, expected package, and implemented operation routes.
 The authored runtime label and `/api/workbench/capabilities` use the same
 projection; `/health/ready` remains the dependency observation.
+
+Return to the [Enterprise overview](../README.md) or the
+[constellation starting guide](https://github.com/driftframestudios/lims-eln-program-specification/blob/main/docs/README.md).
